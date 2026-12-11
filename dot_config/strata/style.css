@@ -1,0 +1,25 @@
+window.background:not(.dialog) {
+    background: transparent;
+}
+
+.sidebar-split {
+    background: alpha(@strata_bg, 0.5);
+}
+
+.sidebar-shell {
+    margin: 8px;
+    border-right: none;
+    border-radius: 14px;
+    background: alpha(@strata_surface, 0.4);
+}
+
+.sidebar-shell .sidebar-scroll,
+.sidebar-shell .sidebar-scroll viewport,
+.sidebar-shell .sidebar {
+    background: transparent;
+}
+
+.sidebar-split > :not(.sidebar-shell):not(separator),
+.preview-split > :not(.sidebar-split):not(separator) {
+    background: @strata_bg;
+}

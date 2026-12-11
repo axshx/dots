@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Halflight
+Type=X-GNOME-Metatheme
+Comment=Halflight: Noirbuddy-Oxide GTK theme with surfaces lifted 8% (palette from /mnt/projects/halflight)
+
+[X-GNOME-Metatheme]
+GtkTheme=Halflight
+IconTheme=Papirus-Dark

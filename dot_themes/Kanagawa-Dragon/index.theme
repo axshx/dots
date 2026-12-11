@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Kanagawa-Dragon
+Type=X-GNOME-Metatheme
+Comment=Kanagawa Dragon (rebelot/kanagawa.nvim palette) on the Noirbuddy-Oxide GTK structure
+
+[X-GNOME-Metatheme]
+GtkTheme=Kanagawa-Dragon
+IconTheme=Papirus-Dark

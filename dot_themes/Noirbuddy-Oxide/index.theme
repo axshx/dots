@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Noirbuddy Oxide
+Type=X-GNOME-Metatheme
+Comment=Noirbuddy Oxide colors with a neutral soft-white accent
+
+[X-GNOME-Metatheme]
+GtkTheme=Noirbuddy-Oxide
+IconTheme=Papirus-Dark

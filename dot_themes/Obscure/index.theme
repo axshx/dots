@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Obscure
+Type=X-GNOME-Metatheme
+Comment=Obscure (mikovskii/obscure.nvim palette) on the Noirbuddy-Oxide GTK structure
+
+[X-GNOME-Metatheme]
+GtkTheme=Obscure
+IconTheme=Papirus-Dark

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Ember
+Type=X-GNOME-Metatheme
+Comment=Ember (ember-theme dark palette) on the Noirbuddy-Oxide GTK structure
+
+[X-GNOME-Metatheme]
+GtkTheme=Ember
+IconTheme=Papirus-Dark

@@ -1,0 +1,62 @@
+README.md
+snapshot.sh
+system
+etc
+# repo copy has ssh hosts stripped, never write it back over the live file
+.config/zed
+# vencord's own program files, replaced on every update
+.config/Vencord/dist
+
+# not tracked: app state, logins, harnesses, auto-generated
+.config/antigravity
+.config/autostart
+.config/BraveSoftware
+.config/chezmoi
+.config/chromium
+.config/comfy-cli
+.config/dconf
+.config/discord
+.config/EgoSoft
+.config/FF Logs Uploader
+.config/gh
+.config/glib-2.0
+.config/go
+.config/google-chrome
+.config/google-chrome-for-testing
+.config/gopls
+.config/gtk-4.0/backup-before-everblush-20261004-120407
+.config/gtk-4.0/servers
+.config/gtkrc
+.config/gtkrc-2.0
+.config/harness
+.config/heroic
+.config/kconf_updaterc
+.config/kdenliverc
+.config/kwalletrc
+.config/libaccounts-glib
+.config/nextjs-nodejs
+.config/obsidian
+.config/obs-studio
+.config/opencode
+.config/ow-electron
+.config/pavucontrol.ini
+.config/pdfcraft
+.config/photocraft
+.config/procps
+.config/ProtonPlus
+.config/pulse
+.config/signond
+.config/spotify
+.config/strata/portal-opt-in-v1
+.config/sunshine
+.config/systemd/user/xdg-desktop-autostart.target.wants
+.config/typioca
+.config/Ultralytics
+.config/user-dirs.locale
+.config/XIVLauncher
+.config/xsettingsd
+.config/openrazer
+.config/strata/tabs.toml
+
+# machine-only fish stuff that stays private
+.config/fish/conf.d

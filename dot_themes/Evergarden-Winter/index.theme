@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Evergarden-Winter
+Type=X-GNOME-Metatheme
+Comment=Evergarden Winter (evergarden.nvim winter palette) on the Noirbuddy-Oxide GTK structure
+
+[X-GNOME-Metatheme]
+GtkTheme=Evergarden-Winter
+IconTheme=Papirus-Dark

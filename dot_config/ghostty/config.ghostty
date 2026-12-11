@@ -1,0 +1,10 @@
+font-family = JetBrainsMono Nerd Font Mono
+font-style = ExtraLight
+font-size = 13
+# Geist's own line height is 1.3, this brings it to 1.6 like zed and obsidian
+adjust-cell-height = 14%
+
+window-padding-x = 6
+window-padding-y = 4
+
+theme = Ember

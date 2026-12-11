@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Oldworld
+Type=X-GNOME-Metatheme
+Comment=Oldworld default palette with neutral text-colored accents
+
+[X-GNOME-Metatheme]
+GtkTheme=Oldworld
+IconTheme=Papirus-Dark

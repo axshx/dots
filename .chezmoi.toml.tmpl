@@ -1,0 +1,4 @@
+sourceDir = {{ .chezmoi.sourceDir | quote }}
+
+[hooks.re-add.post]
+    command = {{ joinPath .chezmoi.sourceDir "snapshot.sh" | quote }}

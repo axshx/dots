@@ -1,0 +1,45 @@
+{
+  "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/master/doc/json_schema.json",
+  "logo": {
+    "source": "/home/me/.config/fastfetch/ascii.txt",
+    "color": { "1": "0" }
+  },
+  "display": {
+    "color": {
+      "keys": "90",
+      "title": "90",
+      "separator": "90",
+      "output": "default"
+    },
+    "percent": {
+      "color": { "green": "default" }
+    }
+  },
+  "modules": [
+    "title",
+    {
+      "type": "custom",
+      "format": "\u001b[90m┌──────────────────────Software──────────────────────┐"
+    },
+    "os",
+    "kernel",
+    "packages",
+    "shell",
+    "wm",
+    "terminal",
+    "uptime",
+    {
+      "type": "custom",
+      "format": "\u001b[90m┌──────────────────────Hardware──────────────────────┐"
+    },
+    "host",
+    "cpu",
+    "gpu",
+    "memory",
+    "swap",
+    "disk",
+    "display",
+    "break",
+    "colors"
+  ]
+}

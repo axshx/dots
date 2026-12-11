@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Gruvbox-Graphite
+Type=X-GNOME-Metatheme
+Comment=Gruvbox Graphite (neutralized Gruvbox Material) on the Noirbuddy-Oxide GTK structure
+
+[X-GNOME-Metatheme]
+GtkTheme=Gruvbox-Graphite
+IconTheme=Papirus-Dark

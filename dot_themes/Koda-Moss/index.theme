@@ -1,0 +1,8 @@
+[Desktop Entry]
+Name=Koda-Moss
+Type=X-GNOME-Metatheme
+Comment=Koda Moss (koda.nvim moss palette) on the Noirbuddy-Oxide GTK structure
+
+[X-GNOME-Metatheme]
+GtkTheme=Koda-Moss
+IconTheme=Papirus-Dark

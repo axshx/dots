@@ -112,6 +112,17 @@ hl.layer_rule({
     blur_popups = true,
 })
 
+hl.layer_rule({
+    name = "rot",
+    match = {
+        namespace = "^rot-bar$",
+    },
+    no_anim = true,
+    ignore_alpha = 0.65,
+    blur = true,
+    blur_popups = true,
+})
+
 -- error: wide color gamut is enabled but the display is not in 10bit mode
 -- without this, full screen would turn the monitor off then on again
 hl.config({
@@ -223,6 +234,7 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("~/.config/quickshell/rot/scripts/swap"))
 
 -- maximize + fullscreen
 hl.bind(mainMod .. " + SHIFT  + F", hl.dsp.window.fullscreen({ action = "toggle" }))

@@ -17,6 +17,7 @@ btrfs-assistant
 btrfs-progs
 cantarell-fonts
 chezmoi
+cliphist
 cryptsetup
 ddcutil
 device-mapper
@@ -46,6 +47,8 @@ git
 github-cli
 glances
 gopls
+gpu-screen-recorder
+grim
 gst-libav
 gst-plugin-pipewire
 gst-plugins-bad
@@ -55,6 +58,7 @@ hdparm
 hyprland
 inetutils
 intel-ucode
+inter-font
 iptables
 iwd
 jq
@@ -125,14 +129,17 @@ python
 python-defusedxml
 python-packaging
 qt6-wayland
+quickshell
 rebuild-detector
 ripgrep
 rsync
 rtkit
 ruff
 rust-analyzer
+satty
 sg3_utils
 showtime
+slurp
 smartmontools
 snapper
 steam

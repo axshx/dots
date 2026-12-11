@@ -1,0 +1,9 @@
+#!/bin/sh
+# rot and noctalia both draw a bar and wallpaper, so only one runs at a time
+if pgrep -x noctalia >/dev/null; then
+    pkill -x noctalia
+    qs -c rot -n -d
+else
+    qs kill -c rot
+    setsid -f noctalia >/dev/null 2>&1
+fi

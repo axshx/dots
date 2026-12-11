@@ -1,0 +1,29 @@
+pragma Singleton
+import QtQuick
+import Quickshell
+import Quickshell.Io
+
+Singleton {
+    readonly property string wallpaper: expand(adapter.wallpaper)
+
+    function scaleFor(output) {
+        return adapter.scale[output] ?? 1;
+    }
+
+    function expand(path) {
+        return path.startsWith("~/") ? Quickshell.env("HOME") + path.slice(1) : path;
+    }
+
+    FileView {
+        path: Quickshell.shellPath("config.json")
+        blockLoading: true
+        watchChanges: true
+        onFileChanged: reload()
+
+        JsonAdapter {
+            id: adapter
+            property string wallpaper: ""
+            property var scale: ({})
+        }
+    }
+}

@@ -12,4 +12,6 @@ ShellRoot {
         model: Quickshell.screens
         Bar {}
     }
+
+    Osd {}
 }

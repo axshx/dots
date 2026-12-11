@@ -45,7 +45,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 6 * root.s
 
-            BarButton { s: root.s; icon: "flame" }
+            SessionButton { s: root.s }
             Workspaces { s: root.s; output: root.modelData.name }
         }
 

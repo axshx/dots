@@ -18,7 +18,7 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Right, from the edge inwards: clock, control center, volume, network, bluetooth, tray chevron (tray apps collapse behind it). Red recording dot while recording.
 - Clock click: notification history (no calendar).
 - Icon popovers:
-  - volume: slider + output device picker, no per-app mixer
+  - volume: slider + output device picker, no per-app mixer. Virtual sinks (the equrv EQ) are hidden; they sit in front of whichever real output is default.
   - network: ethernet status (ip, speed); wifi list/connect only if `wlan0` becomes available; docker bridges hidden; via `nmcli`
   - bluetooth: devices
 - Session menu: lock, suspend (locks first), logout, reboot, shutdown.
@@ -48,6 +48,10 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Picker: screenshot / record x region / full screen. No window mode, no annotations in rot.
 - Screenshots: grim + slurp, saved to `~/Pictures/Screenshots`, copied to clipboard, notification with thumbnail; clicking it opens satty.
 - Recording: gpu-screen-recorder, mp4 to `~/Videos/Recordings`, no audio. Stop with the same bind or the red bar dot.
+
+## Sounds
+- Played with `pw-play`. `sounds/<name>.*` in the shell dir overrides the freedesktop theme fallback. `"sounds": false` in config.json mutes all.
+- volume (tick on volume change, at most one per ~90ms), notification (silent under DND), screenshot, record-start, record-stop. Nothing for lock, login or errors.
 
 ## Wallpaper
 - Background layer window per screen, path from config, crossfade on change, `sourceSize` capped to the screen. Thumbnail picker later.

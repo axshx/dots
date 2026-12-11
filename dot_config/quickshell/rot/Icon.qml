@@ -17,7 +17,7 @@ Item {
     Image {
         id: image
         anchors.fill: parent
-        source: "file://" + Quickshell.shellPath("icons/" + root.name + ".svg")
+        source: root.name ? "file://" + Quickshell.shellPath("icons/" + root.name + ".svg") : ""
         sourceSize: Qt.size(root.size, root.size)
         visible: false
     }

@@ -5,6 +5,7 @@ import Quickshell.Io
 
 Singleton {
     readonly property string wallpaper: expand(adapter.wallpaper)
+    readonly property bool sounds: adapter.sounds
 
     function scaleFor(output) {
         return adapter.scale[output] ?? 1;
@@ -24,6 +25,7 @@ Singleton {
             id: adapter
             property string wallpaper: ""
             property var scale: ({})
+            property bool sounds: true
         }
     }
 }

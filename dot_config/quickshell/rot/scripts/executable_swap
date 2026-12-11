@@ -4,6 +4,7 @@ if pgrep -x noctalia >/dev/null; then
     pkill -x noctalia
     qs -c rot -n -d
 else
-    qs kill -c rot
+    # a hung rot would otherwise block noctalia from starting
+    timeout 3 qs kill -c rot || pkill -9 -f "^qs -c rot"
     setsid -f noctalia >/dev/null 2>&1
 fi

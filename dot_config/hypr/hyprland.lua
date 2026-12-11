@@ -115,7 +115,7 @@ hl.layer_rule({
 hl.layer_rule({
     name = "rot",
     match = {
-        namespace = "^rot-bar$",
+        namespace = "^rot-(bar|osd)$",
     },
     no_anim = true,
     ignore_alpha = 0.65,

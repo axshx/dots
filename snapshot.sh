@@ -9,6 +9,7 @@ etc_files=(
     /etc/systemd/zram-generator.conf
     /etc/modules-load.d/ntsync.conf
     /etc/mkinitcpio.conf.d/nvidia.conf
+    /etc/security/faillock.conf
 )
 
 # unowned /etc files that are installer or machine specific, never tracked

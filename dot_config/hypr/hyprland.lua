@@ -117,7 +117,7 @@ hl.layer_rule({
 hl.layer_rule({
     name = "rot",
     match = {
-        namespace = "^rot-(bar|osd|launcher)$",
+        namespace = "^rot-(bar|osd|launcher|notifs)$",
     },
     no_anim = true,
     ignore_alpha = 0.65,

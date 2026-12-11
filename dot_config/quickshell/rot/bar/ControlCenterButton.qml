@@ -65,7 +65,7 @@ BarButton {
                     active: Notifs.dnd
                     title: "Do Not Disturb"
                     caption: Notifs.dnd ? "On" : "Off"
-                    onClicked: Notifs.dnd = !Notifs.dnd
+                    onClicked: Notifs.toggleDnd()
                 }
             }
         }

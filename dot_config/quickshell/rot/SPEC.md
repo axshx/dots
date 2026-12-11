@@ -47,6 +47,8 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Banners top-right on both monitors, ~5s; critical stay until dismissed. Action buttons when sent.
 - History grouped per app, persisted in `~/.local/state/rot/`.
 - DND hides banners, still logs them.
+- Banners: clicking opens the app (default action) or dismisses; x on hover; hovering pauses the 5s timer.
+- History (clock click): cards per app with per-app and "Clear All", last 100 kept; transient notifications are not logged. DND state persists.
 
 ## OSD
 - Bottom-center pill on both monitors, icon + bar, fades after ~1.5s. Volume, and brightness when changed.

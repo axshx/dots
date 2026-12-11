@@ -16,14 +16,14 @@ Item {
     implicitHeight: 30 * s
 
     Rectangle {
-        anchors { fill: parent; leftMargin: -6 * root.s; rightMargin: -6 * root.s }
+        anchors.fill: parent
         radius: Theme.radius - 2
         color: Theme.withAlpha(Theme.text, 0.07)
         opacity: mouse.containsMouse ? 1 : 0
     }
 
     RowLayout {
-        anchors.fill: parent
+        anchors { fill: parent; leftMargin: 8 * root.s; rightMargin: 8 * root.s }
         spacing: 10 * root.s
 
         Icon {

@@ -51,7 +51,7 @@ PanelWindow {
 
         RowLayout {
             anchors.right: parent.right
-            anchors.rightMargin: 12 * root.s
+            anchors.rightMargin: 4 * root.s
             anchors.verticalCenter: parent.verticalCenter
             spacing: 2 * root.s
 
@@ -60,7 +60,7 @@ PanelWindow {
             NetworkButton { s: root.s }
             VolumeButton { s: root.s }
             ControlCenterButton { s: root.s }
-            Clock { s: root.s; Layout.leftMargin: 8 * root.s }
+            Clock { s: root.s }
         }
     }
 }

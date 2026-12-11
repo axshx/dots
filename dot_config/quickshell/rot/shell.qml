@@ -2,6 +2,7 @@ import Quickshell
 import qs
 import qs.bar
 import qs.launcher
+import qs.notifs
 
 ShellRoot {
     Variants {
@@ -17,4 +18,9 @@ ShellRoot {
     Osd {}
 
     Launcher {}
+
+    Variants {
+        model: Quickshell.screens
+        Banners {}
+    }
 }

@@ -95,6 +95,9 @@ Singleton {
 
         stdout: SplitParser {
             onRead: line => {
+                // later lines come from gpu-screen-recorder itself
+                if (root.recording)
+                    return;
                 const [file, geometry] = line.split("\t");
                 const g = geometry.match(/(\d+)x(\d+)\+(-?\d+)\+(-?\d+)/);
                 root.region = g ? { width: +g[1], height: +g[2], x: +g[3], y: +g[4] } : null;

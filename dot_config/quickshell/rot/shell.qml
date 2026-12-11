@@ -3,7 +3,9 @@ import qs
 import qs.bar
 import qs.capture
 import qs.launcher
+import qs.lock
 import qs.notifs
+import qs.polkit
 
 ShellRoot {
     Variants {
@@ -19,6 +21,10 @@ ShellRoot {
     Osd {}
 
     Launcher {}
+
+    LockScreen {}
+
+    PolkitDialog {}
 
     Picker {}
 

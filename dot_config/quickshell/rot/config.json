@@ -3,5 +3,7 @@
   "scale": {
     "DP-2": 1.2
   },
-  "sounds": true
+  "sounds": true,
+  "lockMinutes": 10,
+  "screensOffMinutes": 15
 }

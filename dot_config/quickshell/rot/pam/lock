@@ -1,0 +1,2 @@
+# only checks the password; no faillock, so typos at the lockscreen never lock the account
+auth required pam_unix.so

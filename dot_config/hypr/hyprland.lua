@@ -25,7 +25,6 @@ local launcher    = "noctalia msg panel-togger launcher"
 -- AUTOSTART
 -- https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function ()
-hl.exec_cmd("/usr/libexec/polkit-gnome-authentication-agent-1")
 hl.exec_cmd("noctalia")
 hl.exec_cmd("wl-clip-persist --clipboard regular")
 hl.exec_cmd("wl-paste --type text --watch cliphist store")
@@ -117,7 +116,7 @@ hl.layer_rule({
 hl.layer_rule({
     name = "rot",
     match = {
-        namespace = "^rot-(bar|osd|launcher|notifs|capture)$",
+        namespace = "^rot-(bar|osd|launcher|notifs|capture|polkit)$",
     },
     no_anim = true,
     ignore_alpha = 0.65,
@@ -185,6 +184,8 @@ hl.config({
 
 hl.config({
     misc = {
+        -- lets a restarted shell take over the lock if it crashed while locked
+        allow_session_lock_restore = true,
         force_default_wallpaper = -1,    -- Set to 0 or 1 to disable the anime mascot wallpapers
             disable_hyprland_logo   = false, -- If true disables the random hyprland logo / anime girl background. :(
     },

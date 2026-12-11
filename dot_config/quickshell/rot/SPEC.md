@@ -71,6 +71,9 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Lockscreen: blurred wallpaper, big clock, centered password field, PAM.
 - Idle via quickshell idle monitor: lock at 10 min, screens off at 15 (configurable).
 - Polkit agent: centered modal matching the lockscreen, shows reason, password, cancel/auth.
+- Lock via session menu ("Lock Screen"), idle, or `qs -c rot ipc call lock lock`. Suspend from the session menu locks first. PAM uses rot's own `pam/lock` (password only, no faillock).
+- Times in config.json: `lockMinutes`, `screensOffMinutes`. Apps that inhibit idle (video) are respected.
+- Hyprland `misc.allow_session_lock_restore` lets a restarted rot take over a lock if rot crashed while locked.
 
 ## Build order (sign-off after each)
 1. bar + wallpaper + colors

@@ -54,18 +54,40 @@ BarButton {
                 }
             }
 
-            Card {
-                s: root.s
+            ColumnLayout {
                 Layout.preferredWidth: 1
                 Layout.fillHeight: true
+                spacing: 12 * root.s
 
-                ToggleRow {
+                Card {
                     s: root.s
-                    icon: Notifs.dnd ? "bell-off" : "bell"
-                    active: Notifs.dnd
-                    title: "Do Not Disturb"
-                    caption: Notifs.dnd ? "On" : "Off"
-                    onClicked: Notifs.toggleDnd()
+                    Layout.fillHeight: true
+
+                    ToggleRow {
+                        s: root.s
+                        icon: Notifs.dnd ? "bell-off" : "bell"
+                        active: Notifs.dnd
+                        title: "Do Not Disturb"
+                        caption: Notifs.dnd ? "On" : "Off"
+                        onClicked: Notifs.toggleDnd()
+                    }
+                }
+
+                Card {
+                    s: root.s
+                    Layout.fillHeight: true
+
+                    ToggleRow {
+                        s: root.s
+                        icon: "scan"
+                        active: Capture.recording
+                        title: "Screen Capture"
+                        caption: Capture.recording ? "Recording" : "Screenshot or record"
+                        onClicked: {
+                            popover.visible = false;
+                            Capture.toggle();
+                        }
+                    }
                 }
             }
         }

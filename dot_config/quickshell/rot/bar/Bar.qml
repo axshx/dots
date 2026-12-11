@@ -55,6 +55,7 @@ PanelWindow {
             anchors.verticalCenter: parent.verticalCenter
             spacing: 2 * root.s
 
+            RecordingDot { s: root.s }
             Tray { s: root.s }
             BluetoothButton { s: root.s }
             NetworkButton { s: root.s }

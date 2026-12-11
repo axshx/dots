@@ -57,6 +57,8 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Picker: screenshot / record x region / full screen. No window mode, no annotations in rot.
 - Screenshots: grim + slurp, saved to `~/Pictures/Screenshots`, copied to clipboard, notification with thumbnail; clicking it opens satty.
 - Recording: gpu-screen-recorder, mp4 to `~/Videos/Recordings`, no audio. Stop with the same bind or the red bar dot.
+- Picker is a bottom-center toolbar on the focused monitor (Esc closes, Enter = region screenshot); the control center Screen Capture tile opens it too. The bar dot shows elapsed time.
+- Banner clicks: screenshot opens satty on the file, recording opens the video.
 
 ## Sounds
 - Played with `pw-play`. `sounds/<name>.*` in the shell dir overrides the freedesktop theme fallback. `"sounds": false` in config.json mutes all.

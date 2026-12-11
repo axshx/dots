@@ -117,7 +117,7 @@ hl.layer_rule({
 hl.layer_rule({
     name = "rot",
     match = {
-        namespace = "^rot-(bar|osd|launcher|notifs)$",
+        namespace = "^rot-(bar|osd|launcher|notifs|capture)$",
     },
     no_anim = true,
     ignore_alpha = 0.65,
@@ -235,7 +235,7 @@ hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs -c rot ipc call launcher toggle || noctalia msg panel-toggle launcher"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("qs -c rot ipc call capture toggle || noctalia msg screenshot-region"))
 hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("~/.config/quickshell/rot/scripts/swap"))
 
 -- maximize + fullscreen

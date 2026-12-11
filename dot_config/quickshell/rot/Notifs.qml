@@ -11,7 +11,7 @@ Singleton {
     readonly property alias dnd: saved.dnd
     readonly property alias history: saved.history
     // notifications stay tracked after their banner hides so history can still run their actions
-    readonly property var banners: server.trackedNotifications.values.filter(n => !kept.hidden[n.id]).reverse()
+    readonly property var banners: server.trackedNotifications.values.filter(n => !kept.hidden.includes("," + n.id + ",")).reverse()
 
     function plain(text) {
         return (text ?? "").replace(/<[^>]*>/g, "").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").trim();
@@ -44,7 +44,7 @@ Singleton {
         if (n.transient)
             n.expire();
         else
-            kept.hidden = Object.assign({}, kept.hidden, { [n.id]: true });
+            kept.hidden += n.id + ",";
     }
 
     function clear(app) {
@@ -102,7 +102,8 @@ Singleton {
     PersistentProperties {
         id: kept
         reloadableId: "notifs"
-        property var hidden: ({})
+        // ids of banners already shown, as ",1,2,"; a js object can't be carried over a reload
+        property string hidden: ","
     }
 
     FileView {

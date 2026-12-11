@@ -4,12 +4,12 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 
 ## Basics
 - Lives in `~/.config/quickshell/rot/`, run with `qs -c rot`. Versioned in the chezmoi dots repo (`~/dots`, public), one commit per slice.
-- Noctalia stays the daily driver until rot covers everything. `SUPER+CTRL+R` swaps rot <-> noctalia while testing.
+- rot (this quickshell config) is the daily driver, autostarted by Hyprland. `SUPER+CTRL+R` swaps to noctalia while it stays installed as a fallback.
 - Packages from pacman only (no aur, hyprpm, flatpak, npm, go). Needed: `inter-font grim slurp gpu-screen-recorder cliphist satty`.
 - Look: clean, apple-ish, theme-colored. Translucent surfaces blurred by Hyprland via layerrules on `rot-*` namespaces. Rounded, soft shadows, no borders. Inter for text, Lucide svg icons (vendored, ISC) recolored at runtime.
 
 ## Config
-- `colors.conf`: ghostty theme format (`palette = N=#hex` 0-15, `background`, `foreground`, `cursor-color`, `selection-background`), so terminal themes paste in. UI roles derived: surface = background shifted, accent = 4, error = 1, success = 2, warning = 3. Lines like `accent = 5` override the mapping. Hot reload.
+- `colors.conf`: ghostty theme format (`palette = N=#hex` 0-15, `background`, `foreground`, `cursor-color`, `selection-background`), so terminal themes paste in. UI roles derived: surface = background shifted, accent = 7 (the soft foreground, so the UI accent stays neutral), error = 1, success = 2, warning = 3. Lines like `accent = 5` override the mapping. Hot reload.
 - `config.json`: everything else (wallpaper path, idle times, ...). No settings GUI.
 
 ## Bar
@@ -39,7 +39,7 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Calculator result on top; enter copies it.
 - Clipboard mode (`clip` or tab): cliphist history with search and image thumbnails; enter copies (no auto-paste).
 - Empty query: "Frequently Used" then "All Apps" (alphabetical, scrollable) so every installed app can be browsed.
-- Toggled over IPC (`qs -c rot ipc call launcher toggle`); the SUPER+Space bind falls back to noctalia when rot isn't running.
+- Toggled over IPC (`qs -c rot ipc call launcher toggle`).
 - Clipboard history comes from two autostarted watchers (`wl-paste --type text|image --watch cliphist store`); browser `<img>` html lines are hidden.
 - No web or file search.
 

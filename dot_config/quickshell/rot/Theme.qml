@@ -11,7 +11,7 @@ Singleton {
     property color background: "#1c1b19"
     property color foreground: "#d8d0c0"
     // a role is either a palette index or a hex color
-    property var roles: ({ accent: 4, error: 1, success: 2, warning: 3 })
+    property var roles: ({ accent: 7, error: 1, success: 2, warning: 3 })
 
     readonly property color bg: background
     readonly property color surface: Qt.tint(background, withAlpha(foreground, 0.06))
@@ -42,7 +42,7 @@ Singleton {
 
     function parse(src) {
         const ansi = root.ansi.slice();
-        const roles = { accent: 4, error: 1, success: 2, warning: 3 };
+        const roles = { accent: 7, error: 1, success: 2, warning: 3 };
         for (const raw of src.split("\n")) {
             const line = raw.trim();
             const eq = line.indexOf("=");

@@ -1,6 +1,6 @@
 # dots
 
-hyprland, noctalia, ghostty, fish, strata, zed
+hyprland, rot (my quickshell config), ghostty, fish, strata, zed
 
 ![screenshot](.github/screenshot.png)
 
@@ -38,6 +38,6 @@ systemctl --user enable $(cat ~/dots/system/services-user.txt)
 
 - assumes the user is `me`
 - zed settings are a stripped copy (no ssh hosts) and never applied, copy by hand
-- noctalia's settings live in `~/.local/state/noctalia/`
+- rot's own state (launcher counts, notification history) lives in `~/.local/state/rot/`, untracked
 - private fish stuff goes in `~/.config/fish/conf.d/local.fish`, which is ignored
 - deleting a config folder doesn't untrack it, `chezmoi forget` it

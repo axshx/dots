@@ -20,12 +20,11 @@ hl.monitor({
 -- PROGRAM VARS
 local terminal    = "ghostty +new-window"
 local fileManager = "strata"
-local launcher    = "noctalia msg panel-togger launcher"
 
 -- AUTOSTART
 -- https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function ()
-hl.exec_cmd("noctalia")
+hl.exec_cmd("qs -c rot")
 hl.exec_cmd("wl-clip-persist --clipboard regular")
 hl.exec_cmd("wl-paste --type text --watch cliphist store")
 hl.exec_cmd("wl-paste --type image --watch cliphist store")
@@ -100,17 +99,6 @@ hl.config({
     animations = {
         enabled = true,
     }
-})
-
-hl.layer_rule({
-    name = "noctalia",
-    match = {
-        namespace = "^noctalia-(bar-.+|notification|dock|panel|attached-panel|osd)$",
-    },
-    no_anim = true,       
-    ignore_alpha = 0.5,  
-    blur = true,
-    blur_popups = true,
 })
 
 hl.layer_rule({
@@ -235,8 +223,8 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs -c rot ipc call launcher toggle || noctalia msg panel-toggle launcher"))
-hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("qs -c rot ipc call capture toggle || noctalia msg screenshot-region"))
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs -c rot ipc call launcher toggle"))
+hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("qs -c rot ipc call capture toggle"))
 hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("~/.config/quickshell/rot/scripts/swap"))
 
 -- maximize + fullscreen

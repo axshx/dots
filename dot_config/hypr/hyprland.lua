@@ -28,6 +28,8 @@ hl.on("hyprland.start", function ()
 hl.exec_cmd("/usr/libexec/polkit-gnome-authentication-agent-1")
 hl.exec_cmd("noctalia")
 hl.exec_cmd("wl-clip-persist --clipboard regular")
+hl.exec_cmd("wl-paste --type text --watch cliphist store")
+hl.exec_cmd("wl-paste --type image --watch cliphist store")
 hl.exec_cmd("equrv --daemon")
 hl.exec_cmd("ghostty --gtk-single-instance=true --initial-window=false")
 end)
@@ -115,7 +117,7 @@ hl.layer_rule({
 hl.layer_rule({
     name = "rot",
     match = {
-        namespace = "^rot-(bar|osd)$",
+        namespace = "^rot-(bar|osd|launcher)$",
     },
     no_anim = true,
     ignore_alpha = 0.65,
@@ -232,7 +234,7 @@ local mainMod = "SUPER"
 hl.bind(mainMod .. " + RETURN", hl.dsp.exec_cmd(terminal))
 hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
-hl.bind("SUPER + Space", hl.dsp.exec_cmd("noctalia msg panel-toggle launcher"))
+hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs -c rot ipc call launcher toggle || noctalia msg panel-toggle launcher"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("noctalia msg screenshot-region"))
 hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("~/.config/quickshell/rot/scripts/swap"))
 

@@ -1,6 +1,7 @@
 import Quickshell
 import qs
 import qs.bar
+import qs.launcher
 
 ShellRoot {
     Variants {
@@ -14,4 +15,6 @@ ShellRoot {
     }
 
     Osd {}
+
+    Launcher {}
 }

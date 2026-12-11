@@ -38,6 +38,9 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - Apps: fuzzy match ranked by launch frequency (stored locally).
 - Calculator result on top; enter copies it.
 - Clipboard mode (`clip` or tab): cliphist history with search and image thumbnails; enter copies (no auto-paste).
+- Empty query: "Frequently Used" then "All Apps" (alphabetical, scrollable) so every installed app can be browsed.
+- Toggled over IPC (`qs -c rot ipc call launcher toggle`); the SUPER+Space bind falls back to noctalia when rot isn't running.
+- Clipboard history comes from two autostarted watchers (`wl-paste --type text|image --watch cliphist store`); browser `<img>` html lines are hidden.
 - No web or file search.
 
 ## Notifications

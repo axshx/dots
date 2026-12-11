@@ -16,15 +16,15 @@ Item {
     implicitHeight: 30 * s
 
     Rectangle {
-        anchors.fill: parent
-        radius: 6 * root.s
-        color: Theme.surfaceHigh
+        anchors { fill: parent; leftMargin: -6 * root.s; rightMargin: -6 * root.s }
+        radius: Theme.radius - 2
+        color: Theme.withAlpha(Theme.text, 0.07)
         opacity: mouse.containsMouse ? 1 : 0
     }
 
     RowLayout {
-        anchors { fill: parent; leftMargin: 8 * root.s; rightMargin: 8 * root.s }
-        spacing: 8 * root.s
+        anchors.fill: parent
+        spacing: 10 * root.s
 
         Icon {
             visible: root.icon !== ""
@@ -38,10 +38,9 @@ Item {
             Layout.fillWidth: true
         }
 
-        Label {
+        Caption {
             visible: root.detail !== ""
             s: root.s
-            subtle: true
             text: root.detail
         }
 

@@ -7,37 +7,63 @@ Item {
 
     property real s: 1
     property real value: 0
-    property alias icon: glyph.name
+    property alias lowIcon: low.name
+    property alias highIcon: high.name
     signal moved(real value)
 
     Layout.fillWidth: true
-    implicitHeight: 24 * s
+    implicitHeight: 22 * s
 
-    Rectangle {
-        anchors.fill: parent
-        radius: height / 2
-        color: Theme.surfaceHigh
-
-        // never narrower than its height so the icon always sits on the fill
-        Rectangle {
-            width: Math.max(height, parent.width * Math.min(root.value, 1))
-            height: parent.height
-            radius: height / 2
-            color: Theme.accent
-        }
+    Icon {
+        id: low
+        anchors { left: parent.left; verticalCenter: parent.verticalCenter }
+        size: Math.round(14 * root.s)
+        color: Theme.subtext
     }
 
     Icon {
-        id: glyph
-        x: 5 * root.s
-        anchors.verticalCenter: parent.verticalCenter
-        size: Math.round(14 * root.s)
-        color: Theme.bg
+        id: high
+        anchors { right: parent.right; verticalCenter: parent.verticalCenter }
+        size: Math.round(16 * root.s)
+        color: Theme.subtext
     }
 
-    MouseArea {
-        anchors.fill: parent
-        onPressed: m => root.moved(Math.max(0, Math.min(1, m.x / width)))
-        onPositionChanged: m => root.moved(Math.max(0, Math.min(1, m.x / width)))
+    Item {
+        id: track
+        readonly property real knob: 16 * root.s
+
+        anchors { left: low.right; right: high.left; top: parent.top; bottom: parent.bottom; leftMargin: 8 * root.s; rightMargin: 8 * root.s }
+
+        Rectangle {
+            anchors.verticalCenter: parent.verticalCenter
+            width: parent.width
+            height: 5 * root.s
+            radius: height / 2
+            color: Theme.withAlpha(Theme.text, 0.15)
+
+            Rectangle {
+                width: knob.x + knob.width / 2
+                height: parent.height
+                radius: height / 2
+                color: Theme.accent
+            }
+        }
+
+        Rectangle {
+            id: knob
+            anchors.verticalCenter: parent.verticalCenter
+            x: (parent.width - width) * Math.min(Math.max(root.value, 0), 1)
+            width: track.knob
+            height: width
+            radius: width / 2
+            color: Theme.text
+        }
+
+        MouseArea {
+            anchors.fill: parent
+            function pick(x) { root.moved(Math.min(Math.max((x - track.knob / 2) / (width - track.knob), 0), 1)); }
+            onPressed: m => pick(m.x)
+            onPositionChanged: m => pick(m.x)
+        }
     }
 }

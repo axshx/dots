@@ -9,7 +9,7 @@ PopupWindow {
 
     required property Item target
     property real s: 1
-    property real contentWidth: 280
+    property real contentWidth: 300
     default property alias content: column.data
     property real closedAt: 0
     // transparent room around the panel for its shadow
@@ -46,15 +46,15 @@ PopupWindow {
 
         x: root.pad
         y: root.pad
-        width: root.contentWidth * root.s + 24 * root.s
-        height: column.implicitHeight + 24 * root.s
-        radius: Theme.radius + 4
+        width: (root.contentWidth + 28) * root.s
+        height: column.implicitHeight + 28 * root.s
+        radius: Theme.radius + 8
         color: Theme.withAlpha(Theme.bg, 0.85)
 
         ColumnLayout {
             id: column
-            anchors { fill: parent; margins: 12 * root.s }
-            spacing: 6 * root.s
+            anchors { fill: parent; margins: 14 * root.s }
+            spacing: 12 * root.s
         }
     }
 }

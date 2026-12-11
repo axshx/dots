@@ -1,12 +1,12 @@
 import QtQuick
 import qs
 
+// body text; Title and Caption are the only other text styles
 Text {
     property real s: 1
-    property bool subtle: false
 
-    color: subtle ? Theme.subtext : Theme.text
+    color: Theme.text
     font.family: Theme.font
-    font.pixelSize: Math.round(Theme.fontSize * s)
+    font.pixelSize: Math.round(Theme.fontSize * 0.93 * s)
     elide: Text.ElideRight
 }

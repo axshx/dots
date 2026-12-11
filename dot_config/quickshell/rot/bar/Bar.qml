@@ -59,7 +59,7 @@ PanelWindow {
             BluetoothButton { s: root.s }
             NetworkButton { s: root.s }
             VolumeButton { s: root.s }
-            BarButton { s: root.s; icon: "sliders-horizontal" }
+            ControlCenterButton { s: root.s }
             Clock { s: root.s; Layout.leftMargin: 8 * root.s }
         }
     }

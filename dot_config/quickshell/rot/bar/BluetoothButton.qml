@@ -19,31 +19,34 @@ BarButton {
         target: root
         s: root.s
 
-        RowLayout {
-            Layout.fillWidth: true
+        Card {
+            s: root.s
 
-            Label { s: root.s; text: "Bluetooth"; font.weight: Font.DemiBold; Layout.fillWidth: true }
-
-            Toggle {
-                s: root.s
-                checked: root.adapter?.enabled ?? false
-                onToggled: root.adapter.enabled = !root.adapter.enabled
+            RowLayout {
+                Layout.fillWidth: true
+                Title { s: root.s; text: "Bluetooth"; Layout.fillWidth: true }
+                Toggle {
+                    s: root.s
+                    checked: root.adapter?.enabled ?? false
+                    onToggled: root.adapter.enabled = !root.adapter.enabled
+                }
             }
-        }
 
-        Repeater {
-            model: root.adapter?.enabled
-                ? root.adapter.devices.values.filter(d => d.paired).sort((a, b) => b.connected - a.connected)
-                : []
+            Repeater {
+                model: root.adapter?.enabled
+                    ? root.adapter.devices.values.filter(d => d.paired).sort((a, b) => b.connected - a.connected)
+                    : []
 
-            MenuItem {
-                required property BluetoothDevice modelData
-                s: root.s
-                icon: "bluetooth"
-                text: modelData.name
-                detail: modelData.batteryAvailable ? Math.round(modelData.battery * 100) + "%" : ""
-                checked: modelData.connected
-                onClicked: modelData.connected ? modelData.disconnect() : modelData.connect()
+                ToggleRow {
+                    required property BluetoothDevice modelData
+                    s: root.s
+                    icon: "bluetooth"
+                    active: modelData.connected
+                    title: modelData.name
+                    caption: (modelData.connected ? "Connected" : "Not connected")
+                        + (modelData.batteryAvailable ? "  ·  " + Math.round(modelData.battery * 100) + "%" : "")
+                    onClicked: modelData.connected ? modelData.disconnect() : modelData.connect()
+                }
             }
         }
     }

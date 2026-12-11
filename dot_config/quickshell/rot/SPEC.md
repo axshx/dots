@@ -21,13 +21,17 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
   - volume: slider + output device picker, no per-app mixer. Virtual sinks (the equrv EQ) are hidden; they sit in front of whichever real output is default.
   - network: ethernet status (ip, speed); wifi list/connect only if `wlan0` becomes available; docker bridges hidden; via `nmcli`
   - bluetooth: devices
-- Session menu: lock, suspend (locks first), logout, reboot, shutdown.
+- Session menu: lock, suspend (locks first), logout, reboot, shutdown. Every item needs a second click within ~3s (item turns red, label asks "Shut Down?" etc.). Not built yet.
 
 ## Control center
-- Tiles: network, bluetooth, do not disturb, capture (opens capture picker).
+- Big Sur layout: network + bluetooth in one card, do not disturb card beside it, then Display and Sound cards. Capture tile comes with the capture slice.
 - Volume slider + output picker.
 - Brightness slider per monitor (both via ddcutil). Brightness has no bind.
 - No media card.
+
+## Popover design
+- Every popover is a panel of cards. Three text styles only: title (semibold), body, caption (smaller, dimmed). Round icon badges, accent-filled when on. One slider style: thin track, knob, icon at each end; values sit top-right of their row in caption style.
+- Known: opening a popover takes up to ~1s after a click (not the focus grab, not the effects; programmatic opens take ~0.2s). Accepted for now. Later: one persistent overlay window per screen hosting all popovers, which also enables open/close animations.
 
 ## Launcher (`SUPER+Space`)
 - Spotlight-style: centered search box, results grow below.

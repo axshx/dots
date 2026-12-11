@@ -19,9 +19,13 @@ BarButton {
         s: root.s
         contentWidth: 180
 
-        MenuItem { s: root.s; icon: "moon"; text: "Suspend"; onClicked: root.run("systemctl suspend") }
-        MenuItem { s: root.s; icon: "log-out"; text: "Log Out"; onClicked: root.run("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'") }
-        MenuItem { s: root.s; icon: "rotate-ccw"; text: "Restart"; onClicked: root.run("systemctl reboot") }
-        MenuItem { s: root.s; icon: "power"; text: "Shut Down"; onClicked: root.run("systemctl poweroff") }
+        Card {
+            s: root.s
+
+            MenuItem { s: root.s; icon: "moon"; text: "Suspend"; onClicked: root.run("systemctl suspend") }
+            MenuItem { s: root.s; icon: "log-out"; text: "Log Out"; onClicked: root.run("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'") }
+            MenuItem { s: root.s; icon: "rotate-ccw"; text: "Restart"; onClicked: root.run("systemctl reboot") }
+            MenuItem { s: root.s; icon: "power"; text: "Shut Down"; onClicked: root.run("systemctl poweroff") }
+        }
     }
 }

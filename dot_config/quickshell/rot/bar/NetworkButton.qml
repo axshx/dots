@@ -42,42 +42,33 @@ BarButton {
                 root.wifi.scannerEnabled = visible;
         }
 
-        Label { s: root.s; text: "Network"; font.weight: Font.DemiBold }
-
-        MenuItem {
-            visible: root.wired !== null
+        Card {
             s: root.s
-            icon: "ethernet-port"
-            text: "Ethernet"
-            detail: "Connected"
-        }
 
-        Label {
-            visible: root.wired !== null
-            s: root.s * 0.85
-            subtle: true
-            leftPadding: 8 * root.s
-            text: [root.wired?.name, root.ip, root.speed].filter(x => x).join("  ·  ")
-        }
+            Title { s: root.s; text: "Network" }
 
-        Label {
-            visible: root.wifiUsable
-            s: root.s * 0.85
-            subtle: true
-            topPadding: 6 * root.s
-            text: "Wi-Fi"
-        }
-
-        Repeater {
-            model: root.wifiUsable ? root.wifi.networks.values.slice().sort((a, b) => b.connected - a.connected) : []
-
-            MenuItem {
-                required property Network modelData
+            ToggleRow {
+                visible: root.wired !== null
                 s: root.s
-                icon: "wifi"
-                text: modelData.name
-                checked: modelData.connected
-                onClicked: modelData.connected ? modelData.disconnect() : modelData.connect()
+                clickable: false
+                icon: "ethernet-port"
+                active: true
+                title: "Ethernet"
+                caption: [root.speed, root.ip].filter(x => x).join("  ·  ")
+            }
+
+            Repeater {
+                model: root.wifiUsable ? root.wifi.networks.values.slice().sort((a, b) => b.connected - a.connected) : []
+
+                ToggleRow {
+                    required property Network modelData
+                    s: root.s
+                    icon: "wifi"
+                    active: modelData.connected
+                    title: modelData.name
+                    caption: modelData.connected ? "Connected" : ""
+                    onClicked: modelData.connected ? modelData.disconnect() : modelData.connect()
+                }
             }
         }
     }

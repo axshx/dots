@@ -57,7 +57,7 @@ Item {
         onClicked: popover.toggle()
     }
 
-    Popover {
+    Drop {
         id: popover
         target: root
         s: root.s
@@ -112,12 +112,13 @@ Item {
                         readonly property bool stacked: modelData.items.length > 1 && !root.expanded[modelData.app]
 
                         Layout.fillWidth: true
-                        spacing: 8 * root.s
+                        spacing: 0
 
                         RowLayout {
                             visible: !group.stacked && group.modelData.items.length > 1
                             Layout.fillWidth: true
                             Layout.leftMargin: 4 * root.s
+                            Layout.bottomMargin: 8 * root.s
 
                             Caption { s: root.s; text: group.modelData.app; font.weight: Font.DemiBold; Layout.fillWidth: true }
                             Caption {
@@ -129,22 +130,33 @@ Item {
                             }
                         }
 
+                        // every card stays alive so a stack can unfold: cards under the top one grow out from behind it
                         Repeater {
-                            model: group.stacked ? group.modelData.items.slice(0, 1) : group.modelData.items
+                            model: group.modelData.items
 
                             Item {
                                 id: item
 
                                 required property var modelData
+                                required property int index
+                                readonly property real gap: index > 0 ? 8 * root.s : 0
                                 // older notifications peek out under a collapsed stack
-                                readonly property int peeks: group.stacked ? Math.min(group.modelData.items.length - 1, 2) : 0
+                                readonly property int peeks: index === 0 ? Math.min(group.modelData.items.length - 1, 2) : 0
+                                property real unfolded: index === 0 || !group.stacked ? 1 : 0
+                                property real peeking: group.stacked ? 1 : 0
+
+                                Behavior on unfolded { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial } }
+                                Behavior on peeking { NumberAnimation { duration: 300; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.effects } }
 
                                 Layout.fillWidth: true
-                                implicitHeight: card.height + peeks * 8 * root.s
+                                implicitHeight: (gap + card.height) * unfolded + peeks * 8 * root.s * peeking
+                                visible: unfolded > 0
+                                opacity: Math.min(1, unfolded)
+                                clip: true
 
                                 Item {
                                     anchors { left: parent.left; right: parent.right; top: card.bottom }
-                                    height: item.peeks * 8 * root.s
+                                    height: item.peeks * 8 * root.s * item.peeking
                                     clip: true
 
                                     Repeater {
@@ -165,6 +177,7 @@ Item {
                                 Rectangle {
                                     id: card
 
+                                    y: item.gap
                                     width: parent.width
                                     height: entry.implicitHeight + 24 * root.s
                                     radius: Theme.radius + 4
@@ -176,7 +189,7 @@ Item {
                                             if (group.stacked)
                                                 root.expanded = Object.assign({}, root.expanded, { [group.modelData.app]: true });
                                             else {
-                                                popover.visible = false;
+                                                popover.close();
                                                 Notifs.open(item.modelData);
                                             }
                                         }

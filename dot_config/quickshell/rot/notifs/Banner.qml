@@ -16,13 +16,37 @@ Item {
     readonly property string icon: Notifs.appIcon(modelData)
     readonly property var buttons: modelData.actions.filter(a => a.identifier !== "default")
 
+    // how far it sits off the right edge of the screen: slides in from there and back out
+    property real away: width + Theme.edge
+    property var then: null
+
     implicitWidth: 360 * s
     implicitHeight: card.height
+    transform: Translate { x: root.away }
+
+    function leave(action) {
+        then = action;
+        slideOut.restart();
+    }
+
+    Component.onCompleted: slideIn.restart()
+
+    NumberAnimation { id: slideIn; target: root; property: "away"; to: 0; duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial }
+    NumberAnimation {
+        id: slideOut
+        target: root
+        property: "away"
+        to: root.width + Theme.edge
+        duration: 250
+        easing.type: Easing.BezierSpline
+        easing.bezierCurve: Theme.exit
+        onFinished: root.then()
+    }
 
     Timer {
         running: root.modelData.urgency !== NotificationUrgency.Critical && !hover.hovered
         interval: 5000
-        onTriggered: Notifs.hide(root.modelData)
+        onTriggered: root.leave(() => Notifs.hide(root.modelData))
     }
 
     RectangularShadow {
@@ -44,12 +68,17 @@ Item {
         HoverHandler { id: hover }
 
         TapHandler {
+            acceptedButtons: Qt.RightButton
+            onTapped: root.leave(() => root.modelData.dismiss())
+        }
+
+        TapHandler {
             onTapped: {
                 const open = root.modelData.actions.find(a => a.identifier === "default");
                 if (open)
                     open.invoke();
                 else
-                    root.modelData.dismiss();
+                    root.leave(() => root.modelData.dismiss());
             }
         }
 
@@ -160,7 +189,7 @@ Item {
             color: Theme.withAlpha(Theme.text, closeHover.hovered ? 0.2 : 0.1)
 
             HoverHandler { id: closeHover }
-            TapHandler { onTapped: root.modelData.dismiss() }
+            TapHandler { onTapped: root.leave(() => root.modelData.dismiss()) }
 
             Icon {
                 anchors.centerIn: parent

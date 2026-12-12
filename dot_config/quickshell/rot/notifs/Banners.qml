@@ -17,8 +17,9 @@ PanelWindow {
     WlrLayershell.namespace: "rot-notifs"
     // sits below the bar's exclusive zone
     anchors { top: true; right: true }
-    margins { top: 10 * s - pad; right: Theme.edge - pad }
-    implicitWidth: column.width + pad * 2
+    // reaches the screen edge so banners can slide in from off screen
+    margins.top: 10 * s - pad
+    implicitWidth: column.width + pad + Theme.edge
     implicitHeight: column.height + pad * 2
     color: "transparent"
     mask: Region { item: column }
@@ -29,8 +30,14 @@ PanelWindow {
         y: root.pad
         spacing: 10 * root.s
 
+        // the rest of the stack glides when a banner arrives or leaves
+        move: Transition {
+            NumberAnimation { property: "y"; duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial }
+        }
+
         Repeater {
-            model: Notifs.banners
+            // a plain array would rebuild every banner, and replay its slide, whenever one arrives
+            model: ScriptModel { values: Notifs.banners }
 
             Banner { s: root.s }
         }

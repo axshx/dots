@@ -18,7 +18,7 @@ BarButton {
     icon: "sliders-horizontal"
     onClicked: popover.toggle()
 
-    Popover {
+    Drop {
         id: popover
         target: root
         s: root.s
@@ -86,7 +86,7 @@ BarButton {
                         title: "Screen Capture"
                         caption: Capture.recording ? "Recording" : "Screenshot or record"
                         onClicked: {
-                            popover.visible = false;
+                            popover.close();
                             Capture.toggle();
                         }
                     }
@@ -94,7 +94,7 @@ BarButton {
             }
         }
 
-        DisplayCard { s: root.s; active: popover.visible }
+        DisplayCard { s: root.s; active: popover.open }
 
         SoundCard { s: root.s }
     }

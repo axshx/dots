@@ -15,12 +15,12 @@ ShellRoot {
 
     Variants {
         model: Quickshell.screens
-        Bar {}
+        Bar { launcher: spotlight }
     }
 
     Osd {}
 
-    Launcher {}
+    Launcher { id: spotlight }
 
     LockScreen {}
 

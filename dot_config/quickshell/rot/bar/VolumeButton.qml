@@ -23,7 +23,7 @@ BarButton {
 
     PwObjectTracker { objects: [root.sink] }
 
-    Popover {
+    Drop {
         id: popover
         target: root
         s: root.s

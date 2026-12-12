@@ -14,7 +14,7 @@ BarButton {
 
     onClicked: popover.toggle()
 
-    Popover {
+    Drop {
         id: popover
         target: root
         s: root.s

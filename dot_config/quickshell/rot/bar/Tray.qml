@@ -21,9 +21,15 @@ RowLayout {
 
             required property SystemTrayItem modelData
 
-            visible: root.open
-            implicitWidth: 26 * root.s
+            // fans out from the chevron: each icon grows its slot and fades in
+            property real shown: root.open ? 1 : 0
+            Behavior on shown { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial } }
+
+            visible: shown > 0.01
+            implicitWidth: 26 * root.s * shown
             implicitHeight: 24 * root.s
+            opacity: Math.min(1, shown)
+            clip: true
 
             IconImage {
                 anchors.centerIn: parent

@@ -33,19 +33,19 @@ BarButton {
         }
     }
 
-    Popover {
+    Drop {
         id: popover
         target: root
         s: root.s
 
-        onVisibleChanged: if (visible && root.wired) info.running = true
+        onOpenChanged: if (open && root.wired) info.running = true
 
         // follows the wifi toggle too, so turning wifi on with the popover open starts a scan
         Binding {
             when: root.wifi !== null
             target: root.wifi
             property: "scannerEnabled"
-            value: popover.visible && root.wifiUsable
+            value: popover.open && root.wifiUsable
         }
 
         Card {

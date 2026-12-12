@@ -33,6 +33,11 @@ Singleton {
     readonly property int edge: 25
     readonly property int top: 10
 
+    // material 3 expressive motion: spatial overshoots slightly and settles, effects don't
+    readonly property var spatial: [0.38, 1.21, 0.22, 1, 1, 1]
+    readonly property var effects: [0.34, 0.8, 0.34, 1, 1, 1]
+    readonly property var exit: [0.3, 0, 0.8, 0.15, 1, 1]
+
     function withAlpha(c, a) {
         return Qt.rgba(c.r, c.g, c.b, a);
     }

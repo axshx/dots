@@ -1,10 +1,8 @@
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
 import Quickshell.Io
-import Quickshell.Wayland
 import qs
 
 Scope {
@@ -18,6 +16,8 @@ Scope {
     property ShellScreen openOn: null
     // last pointer position in window coords; rows only take the selection when it really moves
     property var pointer: null
+    // the bar on the launcher's screen shows this in a drop under its middle
+    property alias ui: window
     readonly property string stateDir: Quickshell.env("HOME") + "/.local/state/rot"
     readonly property string clipDir: Quickshell.env("XDG_RUNTIME_DIR") + "/rot/clip"
     readonly property var apps: DesktopEntries.applications.values.filter(a => !a.noDisplay)
@@ -45,6 +45,7 @@ Scope {
         if (!open)
             openOn = Quickshell.screens.find(sc => sc.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0];
         open = true;
+        Qt.callLater(() => input.forceActiveFocus());
         if (clip)
             clipList.running = true;
     }
@@ -170,136 +171,101 @@ Scope {
         }
     }
 
-    PanelWindow {
+    Item {
         id: window
 
-        readonly property real s: Config.scaleFor(screen?.name ?? "")
+        readonly property real s: Config.scaleFor(root.openOn?.name ?? "")
 
-        visible: root.open
-        screen: root.openOn
-        WlrLayershell.layer: WlrLayer.Overlay
-        WlrLayershell.namespace: "rot-launcher"
-        WlrLayershell.keyboardFocus: WlrKeyboardFocus.Exclusive
-        exclusionMode: ExclusionMode.Ignore
-        anchors { top: true; bottom: true; left: true; right: true }
-        color: "transparent"
+        Layout.fillWidth: true
+        implicitHeight: column.implicitHeight
 
-        onVisibleChanged: if (visible) input.forceActiveFocus()
+        ColumnLayout {
+            id: column
+            anchors { left: parent.left; right: parent.right; top: parent.top }
+            spacing: 10 * window.s
 
-        MouseArea {
-            anchors.fill: parent
-            onClicked: root.open = false
-        }
+            RowLayout {
+                Layout.fillWidth: true
+                Layout.leftMargin: 10 * window.s
+                spacing: 12 * window.s
 
-        RectangularShadow {
-            anchors.fill: panel
-            radius: panel.radius
-            blur: 18
-            offset.y: 4
-            color: Qt.rgba(0, 0, 0, 0.5)
-        }
+                Icon {
+                    name: root.clipboard ? "clipboard" : "search"
+                    size: Math.round(20 * window.s)
+                    color: Theme.subtext
+                }
 
-        Rectangle {
-            id: panel
+                TextInput {
+                    id: input
 
-            x: (parent.width - width) / 2
-            y: parent.height * 0.22
-            width: 620 * window.s
-            height: column.implicitHeight + 28 * window.s
-            radius: Theme.radius + 8
-            color: Theme.glass
-
-            // keeps clicks on the panel from closing it
-            MouseArea { anchors.fill: parent }
-
-            ColumnLayout {
-                id: column
-                anchors { left: parent.left; right: parent.right; top: parent.top; margins: 14 * window.s }
-                spacing: 10 * window.s
-
-                RowLayout {
                     Layout.fillWidth: true
-                    Layout.leftMargin: 10 * window.s
-                    spacing: 12 * window.s
+                    color: Theme.text
+                    selectionColor: Theme.withAlpha(Theme.accent, 0.4)
+                    font.family: Theme.font
+                    font.pixelSize: Math.round(20 * window.s)
+                    onTextChanged: root.query = text
 
-                    Icon {
-                        name: root.clipboard ? "clipboard" : "search"
-                        size: Math.round(20 * window.s)
-                        color: Theme.subtext
+                    Keys.onPressed: event => {
+                        if (event.key === Qt.Key_Escape) {
+                            root.open = false;
+                        } else if (event.key === Qt.Key_Down) {
+                            root.step(1);
+                        } else if (event.key === Qt.Key_Up) {
+                            root.step(-1);
+                        } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
+                            root.activate(root.results[root.selected]);
+                        } else if (event.key === Qt.Key_Tab) {
+                            root.show(!root.clipboard);
+                        } else {
+                            return;
+                        }
+                        event.accepted = true;
                     }
 
-                    TextInput {
-                        id: input
+                    Label {
+                        visible: !input.text
+                        s: window.s
+                        font.pixelSize: input.font.pixelSize
+                        color: Theme.subtext
+                        text: root.clipboard ? "Search clipboard" : "Search"
+                    }
+                }
+            }
 
-                        Layout.fillWidth: true
-                        color: Theme.text
-                        selectionColor: Theme.withAlpha(Theme.accent, 0.4)
-                        font.family: Theme.font
-                        font.pixelSize: Math.round(20 * window.s)
-                        onTextChanged: root.query = text
+            Item {
+                Layout.fillWidth: true
+                visible: list.count > 0
+                implicitHeight: Math.min(list.contentHeight, 8 * 44 * window.s)
 
-                        Keys.onPressed: event => {
-                            if (event.key === Qt.Key_Escape) {
-                                root.open = false;
-                            } else if (event.key === Qt.Key_Down) {
-                                root.step(1);
-                            } else if (event.key === Qt.Key_Up) {
-                                root.step(-1);
-                            } else if (event.key === Qt.Key_Return || event.key === Qt.Key_Enter) {
-                                root.activate(root.results[root.selected]);
-                            } else if (event.key === Qt.Key_Tab) {
-                                root.show(!root.clipboard);
-                            } else {
-                                return;
-                            }
-                            event.accepted = true;
+                ListView {
+                    id: list
+
+                    anchors.fill: parent
+                    clip: true
+                    model: root.results
+                    currentIndex: root.selected
+                    boundsBehavior: Flickable.StopAtBounds
+
+                    delegate: ResultRow {
+                        s: window.s
+                        selected: index === root.selected
+                        // new rows appearing under a still cursor, or the list scrolling under it, don't count as moving
+                        onHovered: p => {
+                            if (root.pointer && (p.x !== root.pointer.x || p.y !== root.pointer.y))
+                                root.selected = index;
+                            root.pointer = p;
                         }
-
-                        Label {
-                            visible: !input.text
-                            s: window.s
-                            font.pixelSize: input.font.pixelSize
-                            color: Theme.subtext
-                            text: root.clipboard ? "Search clipboard" : "Search"
-                        }
+                        onActivated: root.activate(modelData)
                     }
                 }
 
-                Item {
-                    Layout.fillWidth: true
-                    visible: list.count > 0
-                    implicitHeight: Math.min(list.contentHeight, 8 * 44 * window.s)
-
-                    ListView {
-                        id: list
-
-                        anchors.fill: parent
-                        clip: true
-                        model: root.results
-                        currentIndex: root.selected
-                        boundsBehavior: Flickable.StopAtBounds
-
-                        delegate: ResultRow {
-                            s: window.s
-                            selected: index === root.selected
-                            // new rows appearing under a still cursor, or the list scrolling under it, don't count as moving
-                            onHovered: p => {
-                                if (root.pointer && (p.x !== root.pointer.x || p.y !== root.pointer.y))
-                                    root.selected = index;
-                                root.pointer = p;
-                            }
-                            onActivated: root.activate(modelData)
-                        }
-                    }
-
-                    // qt's default wheel step is tiny, so one notch moves two rows; no buttons or hover, so rows still get those
-                    MouseArea {
-                        anchors.fill: parent
-                        acceptedButtons: Qt.NoButton
-                        onWheel: w => {
-                            const max = list.originY + list.contentHeight - list.height;
-                            list.contentY = Math.max(list.originY, Math.min(max, list.contentY - w.angleDelta.y / 120 * 2 * 44 * window.s));
-                        }
+                // qt's default wheel step is tiny, so one notch moves two rows; no buttons or hover, so rows still get those
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: Qt.NoButton
+                    onWheel: w => {
+                        const max = list.originY + list.contentHeight - list.height;
+                        list.contentY = Math.max(list.originY, Math.min(max, list.contentY - w.angleDelta.y / 120 * 2 * 44 * window.s));
                     }
                 }
             }

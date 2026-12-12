@@ -4,19 +4,19 @@ import Quickshell
 import qs
 
 // a tray app's menu drawn like the other popovers; submenus open in place with a back row
-Popover {
+Drop {
     id: root
 
     property QsMenuHandle menu
     property var submenus: []
 
     contentWidth: 220
-    onVisibleChanged: if (!visible) submenus = []
+    onOpenChanged: if (!open) submenus = []
 
-    // only holds the menu while open, so apps that rebuild it on opening get the chance
+    // only holds the menu while shown, so apps that rebuild it on opening get the chance
     QsMenuOpener {
         id: opener
-        menu: !root.visible ? null : root.submenus.length ? root.submenus[root.submenus.length - 1] : root.menu
+        menu: !root.showing ? null : root.submenus.length ? root.submenus[root.submenus.length - 1] : root.menu
     }
 
     Card {
@@ -66,7 +66,7 @@ Popover {
                             root.submenus = root.submenus.concat([entry.modelData]);
                         } else {
                             entry.modelData.triggered();
-                            root.visible = false;
+                            root.close();
                         }
                     }
                 }

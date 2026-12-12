@@ -6,14 +6,14 @@ BarButton {
     id: root
 
     function run(command) {
-        popover.visible = false;
+        popover.close();
         Quickshell.execDetached(["sh", "-c", command]);
     }
 
     icon: "flame"
     onClicked: popover.toggle()
 
-    Popover {
+    Drop {
         id: popover
         target: root
         s: root.s
@@ -27,7 +27,7 @@ BarButton {
                 icon: "lock"
                 text: "Lock Screen"
                 onClicked: {
-                    popover.visible = false;
+                    popover.close();
                     Lock.lock();
                 }
             }

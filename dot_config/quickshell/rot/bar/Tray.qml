@@ -23,7 +23,7 @@ RowLayout {
 
             // fans out from the chevron: each icon grows its slot and fades in
             property real shown: root.open ? 1 : 0
-            Behavior on shown { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial } }
+            Behavior on shown { NumberAnimation { duration: 250; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial } }
 
             visible: shown > 0.01
             implicitWidth: 26 * root.s * shown

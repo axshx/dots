@@ -22,7 +22,7 @@ BarButton {
         id: popover
         target: root
         s: root.s
-        contentWidth: 340
+        contentWidth: 400
 
         RowLayout {
             Layout.fillWidth: true

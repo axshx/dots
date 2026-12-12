@@ -30,14 +30,14 @@ Item {
 
     Item {
         id: track
-        readonly property real knob: 16 * root.s
+        readonly property real knob: 12 * root.s
 
         anchors { left: low.right; right: high.left; top: parent.top; bottom: parent.bottom; leftMargin: 8 * root.s; rightMargin: 8 * root.s }
 
         Rectangle {
             anchors.verticalCenter: parent.verticalCenter
             width: parent.width
-            height: 5 * root.s
+            height: 3 * root.s
             radius: height / 2
             color: Theme.withAlpha(Theme.text, 0.15)
 

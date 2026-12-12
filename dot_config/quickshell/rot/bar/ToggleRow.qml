@@ -18,7 +18,7 @@ Item {
 
     Rectangle {
         anchors { fill: parent; margins: -6 * root.s }
-        radius: Theme.radius
+        radius: 6 * root.s
         color: Theme.withAlpha(Theme.text, 0.07)
         opacity: mouse.containsMouse && root.clickable ? 1 : 0
     }

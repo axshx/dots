@@ -11,7 +11,7 @@ Rectangle {
     implicitWidth: 34 * s
     implicitHeight: 20 * s
     radius: height / 2
-    color: checked ? Theme.accent : Theme.surfaceHigh
+    color: Theme.withAlpha(Theme.text, checked ? 0.4 : 0.12)
 
     Rectangle {
         width: parent.height - 4 * root.s
@@ -19,7 +19,7 @@ Rectangle {
         radius: width / 2
         y: 2 * root.s
         x: root.checked ? parent.width - width - y : y
-        color: root.checked ? Theme.bg : Theme.subtext
+        color: root.checked ? Theme.text : Theme.subtext
         Behavior on x { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
     }
 

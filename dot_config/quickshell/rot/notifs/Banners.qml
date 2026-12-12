@@ -32,7 +32,7 @@ PanelWindow {
 
         // the rest of the stack glides when a banner arrives or leaves
         move: Transition {
-            NumberAnimation { property: "y"; duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial }
+            NumberAnimation { property: "y"; duration: 250; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial }
         }
 
         Repeater {

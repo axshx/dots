@@ -17,7 +17,9 @@ Singleton {
     readonly property color surface: Qt.tint(background, withAlpha(foreground, 0.06))
     readonly property color surfaceHigh: Qt.tint(background, withAlpha(foreground, 0.12))
     // translucent fill for the bar and floating panels, blurred by hyprland
-    readonly property color glass: withAlpha(background, 0.72)
+    readonly property color glass: withAlpha(background, 0.62)
+    // hairline around the bar and floating panels
+    readonly property color line: withAlpha(foreground, 0.13)
     readonly property color text: foreground
     readonly property color subtext: Qt.tint(foreground, withAlpha(background, 0.45))
     readonly property color accent: role("accent")
@@ -33,8 +35,8 @@ Singleton {
     readonly property int edge: 25
     readonly property int top: 10
 
-    // material 3 expressive motion: spatial overshoots slightly and settles, effects don't
-    readonly property var spatial: [0.38, 1.21, 0.22, 1, 1, 1]
+    // spatial is for things that move or resize, effects for fades and colors
+    readonly property var spatial: [0.23, 1, 0.32, 1, 1, 1]
     readonly property var effects: [0.34, 0.8, 0.34, 1, 1, 1]
     readonly property var exit: [0.3, 0, 0.8, 0.15, 1, 1]
 

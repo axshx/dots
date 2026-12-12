@@ -31,13 +31,13 @@ Item {
 
     Component.onCompleted: slideIn.restart()
 
-    NumberAnimation { id: slideIn; target: root; property: "away"; to: 0; duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial }
+    NumberAnimation { id: slideIn; target: root; property: "away"; to: 0; duration: 250; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial }
     NumberAnimation {
         id: slideOut
         target: root
         property: "away"
         to: root.width + Theme.edge
-        duration: 250
+        duration: 160
         easing.type: Easing.BezierSpline
         easing.bezierCurve: Theme.exit
         onFinished: root.then()
@@ -49,12 +49,9 @@ Item {
         onTriggered: root.leave(() => Notifs.hide(root.modelData))
     }
 
-    RectangularShadow {
+    Shadow {
         anchors.fill: card
         radius: card.radius
-        blur: 14
-        offset.y: 3
-        color: Qt.rgba(0, 0, 0, 0.5)
     }
 
     Rectangle {
@@ -62,8 +59,10 @@ Item {
 
         width: parent.width
         height: column.implicitHeight + 24 * root.s
-        radius: Theme.radius + 8
+        radius: Theme.radius + 2
         color: Theme.glass
+        border.width: 1
+        border.color: Theme.line
 
         HoverHandler { id: hover }
 

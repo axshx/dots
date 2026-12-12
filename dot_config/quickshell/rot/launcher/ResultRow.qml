@@ -17,7 +17,7 @@ Item {
     signal hovered(point position)
 
     width: ListView.view.width
-    implicitHeight: modelData.kind === "header" ? 28 * s : 44 * s
+    implicitHeight: modelData.kind === "header" ? 28 * s : 40 * s
 
     Caption {
         visible: root.modelData.kind === "header"
@@ -29,8 +29,8 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: Theme.radius
-        color: Theme.withAlpha(Theme.accent, 0.28)
+        radius: 6 * root.s
+        color: Theme.withAlpha(Theme.text, 0.1)
         visible: root.selected
     }
 
@@ -66,13 +66,16 @@ Item {
             }
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 1 * root.s
-
-            Title { s: root.s; text: root.modelData.title; Layout.fillWidth: true; maximumLineCount: 1 }
-            Caption { s: root.s; text: root.modelData.caption ?? ""; visible: text !== ""; Layout.fillWidth: true }
+        Label {
+            s: root.s
+            text: root.modelData.title
+            font.weight: Font.Medium
+            maximumLineCount: 1
+            Layout.fillWidth: !caption.visible
         }
+
+        Caption { id: caption; s: root.s; text: root.modelData.caption ?? ""; visible: text !== ""; Layout.fillWidth: true; maximumLineCount: 1 }
+        Caption { s: root.s; text: "Open"; visible: root.selected && root.modelData.kind === "app" }
     }
 
     MouseArea {

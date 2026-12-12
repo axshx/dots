@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 import Quickshell
 import Quickshell.Services.Pipewire
 import Quickshell.Wayland
@@ -58,25 +57,24 @@ Scope {
             implicitHeight: 44 * s + 32
             color: "transparent"
             mask: Region {}
-            visible: pill.opacity > 0
+            visible: panel.opacity > 0
 
-            RectangularShadow {
-                anchors.fill: pill
-                radius: pill.radius
-                blur: 14
-                offset.y: 3
-                color: Qt.rgba(0, 0, 0, 0.5)
-                opacity: pill.opacity
+            Shadow {
+                anchors.fill: panel
+                radius: panel.radius
+                opacity: panel.opacity
             }
 
             Rectangle {
-                id: pill
+                id: panel
 
                 anchors.centerIn: parent
                 width: 240 * window.s
                 height: 44 * window.s
-                radius: height / 2
+                radius: Theme.radius + 2
                 color: Theme.glass
+                border.width: 1
+                border.color: Theme.line
                 opacity: root.shown ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: 200 } }
 
@@ -91,7 +89,7 @@ Scope {
 
                 Rectangle {
                     anchors { left: glyph.right; right: parent.right; verticalCenter: parent.verticalCenter; leftMargin: 12 * window.s; rightMargin: 20 * window.s }
-                    height: 6 * window.s
+                    height: 4 * window.s
                     radius: height / 2
                     color: Theme.surfaceHigh
 

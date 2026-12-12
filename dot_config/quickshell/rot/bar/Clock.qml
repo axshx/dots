@@ -145,7 +145,7 @@ Item {
                                 property real unfolded: index === 0 || !group.stacked ? 1 : 0
                                 property real peeking: group.stacked ? 1 : 0
 
-                                Behavior on unfolded { NumberAnimation { duration: 500; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial } }
+                                Behavior on unfolded { NumberAnimation { duration: 250; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.spatial } }
                                 Behavior on peeking { NumberAnimation { duration: 300; easing.type: Easing.BezierSpline; easing.bezierCurve: Theme.effects } }
 
                                 Layout.fillWidth: true
@@ -168,7 +168,7 @@ Item {
                                             y: (index + 1) * 8 * root.s - height
                                             width: parent.width - 2 * x
                                             height: 30 * root.s
-                                            radius: Theme.radius + 4
+                                            radius: Theme.radius - 2
                                             color: Theme.withAlpha(Theme.text, 0.09 - index * 0.03)
                                         }
                                     }
@@ -180,8 +180,8 @@ Item {
                                     y: item.gap
                                     width: parent.width
                                     height: entry.implicitHeight + 24 * root.s
-                                    radius: Theme.radius + 4
-                                    color: Theme.withAlpha(Theme.text, cardHover.hovered ? 0.11 : 0.07)
+                                    radius: Theme.radius - 2
+                                    color: Theme.withAlpha(Theme.text, cardHover.hovered ? 0.09 : 0.05)
 
                                     HoverHandler { id: cardHover }
                                     TapHandler {

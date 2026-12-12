@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Wayland
@@ -32,12 +31,9 @@ PanelWindow {
         Keys.onReturnPressed: Capture.screenshot(true)
     }
 
-    RectangularShadow {
+    Shadow {
         anchors.fill: panel
         radius: panel.radius
-        blur: 18
-        offset.y: 4
-        color: Qt.rgba(0, 0, 0, 0.5)
     }
 
     Rectangle {
@@ -47,8 +43,10 @@ PanelWindow {
         y: parent.height - height - 90 * window.s
         width: row.implicitWidth + 20 * window.s
         height: row.implicitHeight + 20 * window.s
-        radius: Theme.radius + 8
+        radius: Theme.radius + 2
         color: Theme.glass
+        border.width: 1
+        border.color: Theme.line
 
         // keeps clicks on the panel from closing it
         MouseArea { anchors.fill: parent }

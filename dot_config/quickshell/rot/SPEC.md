@@ -5,8 +5,8 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 ## Basics
 - Lives in `~/.config/quickshell/rot/`, run with `qs -c rot`. Versioned in the chezmoi dots repo (`~/dots`, public), one commit per slice.
 - rot (this quickshell config) is the daily driver, autostarted by Hyprland. `SUPER+CTRL+R` swaps to noctalia while it stays installed as a fallback.
-- Packages from pacman only (no aur, hyprpm, flatpak, npm, go). Needed: `inter-font grim slurp gpu-screen-recorder cliphist satty`.
-- Look: clean, apple-ish, theme-colored. Translucent surfaces blurred by Hyprland via layerrules on `rot-*` namespaces. Rounded, soft shadows, no borders. Inter for text, Lucide svg icons (vendored, ISC) recolored at runtime.
+- Packages from pacman only (no aur, hyprpm, flatpak, npm, go). Needed: `noto-fonts grim slurp gpu-screen-recorder cliphist satty`.
+- Look: clean, apple-ish, theme-colored. Translucent surfaces blurred by Hyprland via layerrules on `rot-*` namespaces. Gently rounded, 1px hairline outlines, soft shadows (cut out under the glass) on floating panels but not the bar, no overshoot in motion. Cream is for text and slider fills, not for filling active things. Noto Sans for text, Lucide svg icons (vendored, ISC) recolored at runtime.
 
 ## Config
 - `colors.conf`: ghostty theme format (`palette = N=#hex` 0-15, `background`, `foreground`, `cursor-color`, `selection-background`), so terminal themes paste in. UI roles derived: surface = background shifted, accent = 7 (the soft foreground, so the UI accent stays neutral), error = 1, success = 2, warning = 3. Lines like `accent = 5` override the mapping. Hot reload.
@@ -14,7 +14,7 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 
 ## Bar
 - Top, same position and layout on both monitors (DP-2 2560x1440, HDMI-A-1 rotated 1080x1920). No separate compact mode; the tray chevron keeps the narrow one from overflowing.
-- Left: rot glyph (session menu), then workspace pills with numbers. Only occupied + active shown; active is wider and accent-colored.
+- Left: rot glyph (session menu), then workspace numbers. Only occupied + active shown; active sits on a faint tile.
 - Right, from the edge inwards: clock, control center, volume, network, bluetooth, tray chevron (tray apps collapse behind it). Red recording dot while recording.
 - Clock click: notification history (no calendar).
 - Icon popovers:
@@ -30,8 +30,8 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - No media card.
 
 ## Popover design
-- Every popover is a panel of cards. Three text styles only: title (semibold), body, caption (smaller, dimmed). Round icon badges, accent-filled when on. One slider style: thin track, knob, icon at each end; values sit top-right of their row in caption style.
-- Known: opening a popover takes up to ~1s after a click (not the focus grab, not the effects; programmatic opens take ~0.2s). Accepted for now. Later: one persistent overlay window per screen hosting all popovers, which also enables open/close animations.
+- Every popover is a panel of cards. Three text styles only: title (semibold), body, caption (smaller, dimmed). Icons sit on soft rounded tiles, brighter when on. One slider style: thin track, knob, icon at each end; values sit top-right of their row in caption style.
+- Panels live in one fullscreen window per screen, mapped only while one is open: keeping it mapped holds ~125 MiB of vram, and Hyprland stretches the old frame when a window resizes, so the bar's window keeps its size. Starting `ddcutil` freezes the shell for ~300ms, so brightness is read after the panel has opened.
 
 ## Launcher (`SUPER+Space`)
 - Spotlight-style: centered search box, results grow below.
@@ -51,7 +51,7 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 - History (clock click): cards per app with per-app and "Clear All", last 100 kept; transient notifications are not logged. DND state persists.
 
 ## OSD
-- Bottom-center pill on both monitors, icon + bar, fades after ~1.5s. Volume, and brightness when changed.
+- Bottom-center panel on both monitors, icon + bar, fades after ~1.5s. Volume, and brightness when changed.
 
 ## Capture (`SUPER+SHIFT+S`)
 - Picker: screenshot / record x region / full screen. No window mode, no annotations in rot.

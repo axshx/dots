@@ -10,8 +10,8 @@ Rectangle {
 
     Layout.fillWidth: true
     implicitHeight: column.implicitHeight + 24 * s
-    radius: Theme.radius + 4
-    color: Theme.withAlpha(Theme.text, 0.07)
+    radius: Theme.radius - 2
+    color: Theme.withAlpha(Theme.text, 0.05)
 
     ColumnLayout {
         id: column

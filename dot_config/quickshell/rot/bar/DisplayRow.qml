@@ -18,7 +18,9 @@ ColumnLayout {
 
     // read once up front so opening shows a value right away, then refresh on each open
     Component.onCompleted: getter.running = true
-    onActiveChanged: if (active) getter.running = true
+
+    // starting ddcutil freezes the shell for a moment, so let the panel finish opening first
+    Timer { interval: 300; running: root.active; onTriggered: getter.running = true }
 
     // ddc writes take a few hundred ms, so drags send only the latest value once the previous write is done
     function set(v) {

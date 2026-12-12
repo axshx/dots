@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Effects
 import QtQuick.Layouts
 import Quickshell
 import Quickshell.Hyprland
@@ -35,12 +34,9 @@ Scope {
                 input.forceActiveFocus();
         }
 
-        RectangularShadow {
+        Shadow {
             anchors.fill: panel
             radius: panel.radius
-            blur: 18
-            offset.y: 4
-            color: Qt.rgba(0, 0, 0, 0.5)
         }
 
         Rectangle {
@@ -49,8 +45,10 @@ Scope {
             anchors.centerIn: parent
             width: 340 * window.s
             height: column.implicitHeight + 40 * window.s
-            radius: Theme.radius + 8
+            radius: Theme.radius + 2
             color: Theme.withAlpha(Theme.bg, 0.92)
+            border.width: 1
+            border.color: Theme.line
 
             ColumnLayout {
                 id: column

@@ -232,10 +232,17 @@ Scope {
                 }
             }
 
+            Rectangle {
+                visible: list.count > 0
+                Layout.fillWidth: true
+                implicitHeight: 1
+                color: Theme.line
+            }
+
             Item {
                 Layout.fillWidth: true
                 visible: list.count > 0
-                implicitHeight: Math.min(list.contentHeight, 8 * 44 * window.s)
+                implicitHeight: Math.min(list.contentHeight, 8 * 40 * window.s)
 
                 ListView {
                     id: list
@@ -265,7 +272,7 @@ Scope {
                     acceptedButtons: Qt.NoButton
                     onWheel: w => {
                         const max = list.originY + list.contentHeight - list.height;
-                        list.contentY = Math.max(list.originY, Math.min(max, list.contentY - w.angleDelta.y / 120 * 2 * 44 * window.s));
+                        list.contentY = Math.max(list.originY, Math.min(max, list.contentY - w.angleDelta.y / 120 * 2 * 40 * window.s));
                     }
                 }
             }

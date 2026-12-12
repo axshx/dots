@@ -117,7 +117,7 @@ hl.layer_rule({
         namespace = "^rot-(bar|osd|launcher|notifs|capture|polkit)$",
     },
     no_anim = true,
-    ignore_alpha = 0.65,
+    ignore_alpha = 0.5,
     blur = true,
     blur_popups = true,
 })

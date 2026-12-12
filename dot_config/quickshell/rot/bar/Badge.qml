@@ -1,7 +1,7 @@
 import QtQuick
 import qs
 
-// round icon, accent-filled when on
+// icon on a soft tile, brighter when on
 Rectangle {
     id: root
 
@@ -12,13 +12,13 @@ Rectangle {
 
     implicitWidth: diameter * s
     implicitHeight: diameter * s
-    radius: width / 2
-    color: active ? Theme.accent : Theme.withAlpha(Theme.text, 0.12)
+    radius: width / 4
+    color: Theme.withAlpha(Theme.text, active ? 0.22 : 0.06)
 
     Icon {
         id: glyph
         anchors.centerIn: parent
         size: Math.round(root.diameter * 0.54 * root.s)
-        color: root.active ? Theme.bg : Theme.text
+        color: root.active ? Theme.text : Theme.subtext
     }
 }

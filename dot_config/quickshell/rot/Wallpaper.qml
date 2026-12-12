@@ -38,6 +38,8 @@ PanelWindow {
         asynchronous: true
         opacity: root.front === this ? 1 : 0
         onStatusChanged: if (status === Image.Ready) root.front = this
+        // drop the faded-out image so it doesn't sit decoded in memory
+        onOpacityChanged: if (opacity === 0 && status === Image.Ready) source = ""
         Behavior on opacity { NumberAnimation { duration: 600; easing.type: Easing.InOutQuad } }
     }
 

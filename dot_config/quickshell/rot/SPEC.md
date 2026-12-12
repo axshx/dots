@@ -1,10 +1,10 @@
 # rot
 
-Quickshell desktop shell for Hyprland, replacing noctalia.
+Quickshell desktop shell for Hyprland.
 
 ## Basics
 - Lives in `~/.config/quickshell/rot/`, run with `qs -c rot`. Versioned in the chezmoi dots repo (`~/dots`, public), one commit per slice.
-- rot (this quickshell config) is the daily driver, autostarted by Hyprland. `SUPER+CTRL+R` swaps to noctalia while it stays installed as a fallback.
+- rot (this quickshell config) is the daily driver, autostarted by Hyprland.
 - Packages from pacman only (no aur, hyprpm, flatpak, npm, go). Needed: `noto-fonts grim slurp gpu-screen-recorder cliphist satty`.
 - Look: clean, apple-ish, theme-colored. Translucent surfaces blurred by Hyprland via layerrules on `rot-*` namespaces. Gently rounded, 1px hairline outlines, soft shadows (cut out under the glass) on floating panels but not the bar, no overshoot in motion. Cream is for text and slider fills, not for filling active things. Noto Sans for text, Lucide svg icons (vendored, ISC) recolored at runtime.
 
@@ -83,4 +83,4 @@ Quickshell desktop shell for Hyprland, replacing noctalia.
 5. notifications
 6. capture
 7. lockscreen + polkit
-8. retire noctalia; repoint the desktop-theme skill at `colors.conf`
+8. repoint the desktop-theme skill at `colors.conf`

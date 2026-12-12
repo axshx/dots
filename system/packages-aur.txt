@@ -8,7 +8,6 @@ equrv
 heroic-games-launcher
 koboldcpp-bin
 nimlangserver-bin
-noctalia-git
 paru-bin
 pdfcraft-bin
 photocraft-bin

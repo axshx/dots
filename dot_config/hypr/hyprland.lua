@@ -73,11 +73,11 @@ hl.config({
         gaps_in  = 5,
         gaps_out = 20,
 
-        border_size = 2,
+        border_size = 1,
 
         col = {
-            active_border   = "0xffdadada",
-            inactive_border = "0xff1f1f28",
+            active_border   = "0xff6e6a60",
+            inactive_border = "0xff2b2a27",
         },
         resize_on_border = false,
         allow_tearing = false,
@@ -235,7 +235,6 @@ hl.bind(mainMod .. " + Q", hl.dsp.window.close())
 hl.bind(mainMod .. " + E", hl.dsp.exec_cmd(fileManager))
 hl.bind("SUPER + Space", hl.dsp.exec_cmd("qs -c rot ipc call launcher toggle"))
 hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("qs -c rot ipc call capture toggle"))
-hl.bind("SUPER + CTRL + R", hl.dsp.exec_cmd("~/.config/quickshell/rot/scripts/swap"))
 
 -- maximize + fullscreen
 hl.bind(mainMod .. " + SHIFT  + F", hl.dsp.window.fullscreen({ action = "toggle" }))

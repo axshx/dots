@@ -49,7 +49,7 @@ PopupWindow {
         width: (root.contentWidth + 28) * root.s
         height: column.implicitHeight + 28 * root.s
         radius: Theme.radius + 8
-        color: Theme.withAlpha(Theme.bg, 0.85)
+        color: Theme.glass
 
         ColumnLayout {
             id: column

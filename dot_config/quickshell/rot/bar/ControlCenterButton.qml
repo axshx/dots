@@ -11,6 +11,7 @@ BarButton {
     readonly property bool wired: devices.some(d => d.type === DeviceType.Wired && d.connected)
     readonly property WifiDevice wifi: devices.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property bool wifiUsable: wifi !== null && Networking.wifiHardwareEnabled
+    readonly property string wifiName: wifi?.networks.values.find(n => n.connected)?.name ?? ""
     readonly property BluetoothAdapter adapter: Bluetooth.defaultAdapter
     readonly property var btConnected: adapter?.devices.values.filter(d => d.connected) ?? []
 
@@ -32,14 +33,15 @@ BarButton {
                 Layout.preferredWidth: 1
                 Layout.fillHeight: true
 
+                // ethernet has nothing to toggle, so it only shows when there's no wifi card
                 ToggleRow {
                     s: root.s
-                    icon: root.wired ? "ethernet-port" : Networking.wifiEnabled ? "wifi" : "wifi-off"
-                    active: root.wired || (root.wifi?.connected ?? false)
-                    title: root.wired ? "Ethernet" : "Wi-Fi"
-                    caption: root.wired ? "Connected" : root.wifi?.connected ? "Connected" : Networking.wifiEnabled ? "Not connected" : "Off"
-                    // ethernet has nothing to toggle
-                    clickable: !root.wired && root.wifiUsable
+                    icon: root.wifi === null ? "ethernet-port" : Networking.wifiEnabled ? "wifi" : "wifi-off"
+                    active: root.wifi === null ? root.wired : root.wifiUsable && Networking.wifiEnabled
+                    title: root.wifi === null ? "Ethernet" : "Wi-Fi"
+                    caption: root.wifi === null ? (root.wired ? "Connected" : "Not connected")
+                        : !Networking.wifiEnabled ? "Off" : root.wifiName || "On"
+                    clickable: root.wifiUsable
                     onClicked: Networking.wifiEnabled = !Networking.wifiEnabled
                 }
 

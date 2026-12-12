@@ -16,6 +16,8 @@ Singleton {
     readonly property color bg: background
     readonly property color surface: Qt.tint(background, withAlpha(foreground, 0.06))
     readonly property color surfaceHigh: Qt.tint(background, withAlpha(foreground, 0.12))
+    // translucent fill for the bar and floating panels, blurred by hyprland
+    readonly property color glass: withAlpha(background, 0.72)
     readonly property color text: foreground
     readonly property color subtext: Qt.tint(foreground, withAlpha(background, 0.45))
     readonly property color accent: role("accent")

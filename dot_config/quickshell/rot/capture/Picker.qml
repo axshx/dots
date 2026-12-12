@@ -48,7 +48,7 @@ PanelWindow {
         width: row.implicitWidth + 20 * window.s
         height: row.implicitHeight + 20 * window.s
         radius: Theme.radius + 8
-        color: Theme.withAlpha(Theme.bg, 0.85)
+        color: Theme.glass
 
         // keeps clicks on the panel from closing it
         MouseArea { anchors.fill: parent }

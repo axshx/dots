@@ -1,4 +1,5 @@
 import QtQuick
+import Quickshell
 import Quickshell.Io
 import Quickshell.Networking
 import qs
@@ -10,6 +11,8 @@ BarButton {
     readonly property NetworkDevice wired: devices.find(d => d.type === DeviceType.Wired && d.connected) ?? null
     readonly property WifiDevice wifi: devices.find(d => d.type === DeviceType.Wifi) ?? null
     readonly property bool wifiUsable: wifi !== null && Networking.wifiEnabled && Networking.wifiHardwareEnabled
+    // connected first, then saved, then strongest; hidden networks have no name
+    readonly property var networks: wifiUsable ? wifi.networks.values.filter(n => n.name).sort((a, b) => b.connected - a.connected || b.known - a.known || b.signalStrength - a.signalStrength) : []
     property string ip: ""
     property string speed: ""
 
@@ -35,11 +38,14 @@ BarButton {
         target: root
         s: root.s
 
-        onVisibleChanged: {
-            if (visible && root.wired)
-                info.running = true;
-            if (root.wifiUsable)
-                root.wifi.scannerEnabled = visible;
+        onVisibleChanged: if (visible && root.wired) info.running = true
+
+        // follows the wifi toggle too, so turning wifi on with the popover open starts a scan
+        Binding {
+            when: root.wifi !== null
+            target: root.wifi
+            property: "scannerEnabled"
+            value: popover.visible && root.wifiUsable
         }
 
         Card {
@@ -57,17 +63,30 @@ BarButton {
                 caption: [root.speed, root.ip].filter(x => x).join("  ·  ")
             }
 
-            Repeater {
-                model: root.wifiUsable ? root.wifi.networks.values.slice().sort((a, b) => b.connected - a.connected) : []
+            ToggleRow {
+                visible: root.wifi !== null
+                s: root.s
+                icon: Networking.wifiEnabled ? "wifi" : "wifi-off"
+                active: Networking.wifiEnabled
+                title: "Wi-Fi"
+                caption: !Networking.wifiHardwareEnabled ? "Blocked by hardware switch" : ""
+                onClicked: Networking.wifiEnabled = !Networking.wifiEnabled
+            }
 
-                ToggleRow {
-                    required property Network modelData
+            Caption {
+                visible: root.wifiUsable && root.networks.length === 0
+                s: root.s
+                text: "Searching…"
+            }
+
+            Repeater {
+                // a plain array would rebuild every row on each scan update, closing an open password field
+                model: ScriptModel { values: root.networks }
+
+                WifiRow {
+                    required property WifiNetwork modelData
+                    network: modelData
                     s: root.s
-                    icon: "wifi"
-                    active: modelData.connected
-                    title: modelData.name
-                    caption: modelData.connected ? "Connected" : ""
-                    onClicked: modelData.connected ? modelData.disconnect() : modelData.connect()
                 }
             }
         }

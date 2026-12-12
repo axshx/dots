@@ -39,7 +39,7 @@ Item {
         width: parent.width
         height: column.implicitHeight + 24 * root.s
         radius: Theme.radius + 8
-        color: Theme.withAlpha(Theme.bg, 0.85)
+        color: Theme.glass
 
         HoverHandler { id: hover }
 

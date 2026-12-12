@@ -38,16 +38,15 @@ RowLayout {
                     if (mouse.button === Qt.LeftButton && !item.modelData.onlyMenu)
                         item.modelData.activate();
                     else if (item.modelData.hasMenu)
-                        menu.open();
+                        menu.toggle();
                 }
             }
 
-            QsMenuAnchor {
+            TrayMenu {
                 id: menu
+                target: item
+                s: root.s
                 menu: item.modelData.menu
-                anchor.item: item
-                anchor.edges: Edges.Bottom
-                anchor.gravity: Edges.Bottom
             }
         }
     }

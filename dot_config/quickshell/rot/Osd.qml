@@ -76,7 +76,7 @@ Scope {
                 width: 240 * window.s
                 height: 44 * window.s
                 radius: height / 2
-                color: Theme.withAlpha(Theme.bg, 0.85)
+                color: Theme.glass
                 opacity: root.shown ? 1 : 0
                 Behavior on opacity { NumberAnimation { duration: 200 } }
 

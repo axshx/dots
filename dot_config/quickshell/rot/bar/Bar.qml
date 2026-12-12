@@ -37,7 +37,7 @@ PanelWindow {
         anchors { top: parent.top; left: parent.left; right: parent.right; topMargin: Theme.top; leftMargin: root.shadowPad; rightMargin: root.shadowPad }
         height: root.barHeight
         radius: Theme.radius
-        color: Theme.withAlpha(Theme.bg, 0.72)
+        color: Theme.glass
 
         RowLayout {
             anchors.left: parent.left

@@ -207,7 +207,7 @@ Scope {
             width: 620 * window.s
             height: column.implicitHeight + 28 * window.s
             radius: Theme.radius + 8
-            color: Theme.withAlpha(Theme.bg, 0.85)
+            color: Theme.glass
 
             // keeps clicks on the panel from closing it
             MouseArea { anchors.fill: parent }

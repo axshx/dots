@@ -1,6 +1,6 @@
 # dots
 
-hyprland, rot (my quickshell config), ghostty, fish, strata, zed
+hyprland, rot (my quickshell config), foot, fish, strata, zed
 
 ![screenshot](.github/screenshot.png)
 

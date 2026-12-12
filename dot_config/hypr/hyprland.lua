@@ -18,18 +18,28 @@ hl.monitor({
 })
 
 -- PROGRAM VARS
-local terminal    = "ghostty +new-window"
+local terminal    = "footclient"
 local fileManager = "strata"
+
+-- cuts rot's memory: one render thread, and jemalloc hands freed memory back
+local rot = "env QSG_RENDER_LOOP=basic MALLOC_CONF=background_thread:true,dirty_decay_ms:1000,muzzy_decay_ms:0"
+-- stops qs loading mesa next to nvidia; skipped once the nvidia driver is gone
+local nvidiaEgl = io.open("/usr/share/glvnd/egl_vendor.d/10_nvidia.json")
+if nvidiaEgl then
+    nvidiaEgl:close()
+    rot = rot .. " __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+end
+rot = rot .. " qs -c rot"
 
 -- AUTOSTART
 -- https://wiki.hypr.land/Configuring/Basics/Autostart/
 hl.on("hyprland.start", function ()
-hl.exec_cmd("qs -c rot")
+hl.exec_cmd(rot)
 hl.exec_cmd("wl-clip-persist --clipboard regular")
 hl.exec_cmd("wl-paste --type text --watch cliphist store")
 hl.exec_cmd("wl-paste --type image --watch cliphist store")
 hl.exec_cmd("equrv --daemon")
-hl.exec_cmd("ghostty --gtk-single-instance=true --initial-window=false")
+hl.exec_cmd("foot --server")
 end)
 
 -- ENV VARS
@@ -298,6 +308,13 @@ for i = 1, 10 do
         float = true,
         center = true,
         size = { "(monitor_w*0.75)", "(monitor_h*0.75)" },
+        opacity = "1.0 override 1.0 override 1.0 override",
+    })
+
+    -- Foot handles its own alpha + blur via ext-background-effect-v1; avoid double opacity.
+    hl.window_rule({
+        name = "foot-opacity",
+        match = { class = "^foot(client)?$" },
         opacity = "1.0 override 1.0 override 1.0 override",
     })
 

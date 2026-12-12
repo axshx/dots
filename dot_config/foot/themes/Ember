@@ -1,0 +1,27 @@
+# -*- conf -*-
+# Ember, palette from the Ember kitty theme
+
+[colors-dark]
+foreground=d8d0c0
+background=1c1b19
+cursor=1c1b19 e08060
+selection-foreground=d8d0c0
+selection-background=3a3833
+
+regular0=1c1b19
+regular1=e08060
+regular2=8a9868
+regular3=c8b468
+regular4=7890a0
+regular5=b07878
+regular6=80a090
+regular7=d8d0c0
+
+bright0=56544e
+bright1=e8957a
+bright2=9dab7b
+bright3=d4c280
+bright4=8ea4b3
+bright5=bf8c8c
+bright6=95b3a4
+bright7=ece4d4

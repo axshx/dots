@@ -32,6 +32,7 @@ duf
 e2fsprogs
 efibootmgr
 egl-wayland
+emacs-wayland
 ethtool
 evtest
 ex-vi-compat
@@ -43,7 +44,6 @@ fish
 foot
 fwupd
 gamescope
-ghostty
 git
 github-cli
 glances
@@ -55,6 +55,7 @@ gst-plugin-pipewire
 gst-plugins-bad
 gst-plugins-ugly
 gvfs
+harper
 hdparm
 hyprland
 inetutils
@@ -103,7 +104,6 @@ nvidia-settings
 nvidia-utils
 nvtop
 nwg-look
-obs-studio
 obsidian
 openai-codex
 opencl-nvidia

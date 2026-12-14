@@ -4,6 +4,7 @@ vim.pack.add({
   "https://github.com/neovim/nvim-lspconfig",
   "https://github.com/folke/which-key.nvim",
   "https://github.com/akinsho/bufferline.nvim",
+  "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/echasnovski/mini.pairs",
   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
   "https://github.com/nvim-treesitter/nvim-treesitter",
@@ -15,7 +16,6 @@ vim.cmd.colorscheme("ember")
 vim.o.termguicolors = true
 vim.o.laststatus = 3
 vim.o.showmode = false
-vim.o.statusline = " %{mode()}  %t%{&modified ? ' ●' : ''}%=%{&filetype}  %l:%c "
 vim.o.signcolumn = "yes"
 vim.o.winborder = "rounded"
 vim.opt.shortmess:append("I")
@@ -49,6 +49,14 @@ require("menu")
 -- plugins
 
 local folders = require("folders")
+
+local function plugin_age()
+  -- nvim rewrites this file when plugins update
+  local updated = vim.fn.getftime(vim.fn.stdpath("config") .. "/nvim-pack-lock.json")
+  local days = math.floor((os.time() - updated) / 86400)
+  local age = days == 0 and "today" or days == 1 and "yesterday" or days .. " days ago"
+  return { text = { { "plugins updated " .. age, hl = "footer" } }, align = "center", padding = { 0, 1 } }
+end
 
 require("snacks").setup({
   bigfile = {},
@@ -96,6 +104,7 @@ require("snacks").setup({
       { section = "header" },
       { section = "keys", padding = 1 },
       folders.dashboard_items,
+      plugin_age,
     },
   },
 })
@@ -118,6 +127,28 @@ require("bufferline").setup({
     close_command = function(buf) Snacks.bufdelete(buf) end,
     right_mouse_command = false,
     offsets = { { filetype = "snacks_layout_box" } },
+  },
+})
+
+local function in_file()
+  return vim.bo.buftype == ""
+end
+
+require("lualine").setup({
+  options = {
+    theme = "auto",
+    icons_enabled = false,
+    component_separators = "",
+    section_separators = "",
+    disabled_filetypes = { statusline = { "snacks_dashboard" } },
+  },
+  sections = {
+    lualine_a = { "mode" },
+    lualine_b = { "branch" },
+    lualine_c = { { "filename", path = 1, symbols = { modified = "●" }, cond = in_file } },
+    lualine_x = { "diagnostics" },
+    lualine_y = { { "filetype", cond = in_file } },
+    lualine_z = { "location" },
   },
 })
 

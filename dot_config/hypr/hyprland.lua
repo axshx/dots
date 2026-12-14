@@ -18,7 +18,7 @@ hl.monitor({
 })
 
 -- PROGRAM VARS
-local terminal    = "footclient"
+local terminal    = "kitty --single-instance"
 local fileManager = "strata"
 
 -- cuts rot's memory: one render thread, and jemalloc hands freed memory back
@@ -39,7 +39,6 @@ hl.exec_cmd("wl-clip-persist --clipboard regular")
 hl.exec_cmd("wl-paste --type text --watch cliphist store")
 hl.exec_cmd("wl-paste --type image --watch cliphist store")
 hl.exec_cmd("equrv --daemon")
-hl.exec_cmd("foot --server")
 end)
 
 -- ENV VARS
@@ -85,11 +84,11 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10,
+        rounding       = 10, -- 10
         rounding_power = 2,
 
-        active_opacity   = .9,
-        inactive_opacity = .9, -- 0.9
+        active_opacity   = 0.9,
+        inactive_opacity = 0.9, -- 0.9
 
         shadow = {
             enabled      = true,
@@ -310,10 +309,10 @@ for i = 1, 10 do
         opacity = "1.0 override 1.0 override 1.0 override",
     })
 
-    -- Foot handles its own alpha + blur via ext-background-effect-v1; avoid double opacity.
+    -- kitty handles its own alpha + blur via ext-background-effect-v1; avoid double opacity.
     hl.window_rule({
-        name = "foot-opacity",
-        match = { class = "^foot(client)?$" },
+        name = "terminal-opacity",
+        match = { class = "^kitty$" },
         opacity = "1.0 override 1.0 override 1.0 override",
     })
 

@@ -32,16 +32,15 @@ duf
 e2fsprogs
 efibootmgr
 egl-wayland
-emacs-wayland
 ethtool
 evtest
 ex-vi-compat
 exfatprogs
 fastfetch
+fd
 ffmpeg4.4
 ffmpegthumbnailer
 fish
-foot
 fwupd
 gamescope
 git
@@ -58,6 +57,7 @@ gvfs
 harper
 hdparm
 hyprland
+imagemagick
 inetutils
 intel-ucode
 inter-font
@@ -65,6 +65,7 @@ iptables
 iwd
 jq
 kdenlive
+kitty
 less
 lib32-nvidia-utils
 lib32-opencl-nvidia
@@ -90,6 +91,7 @@ mtools
 mtr
 nano
 nano-syntax-highlighting
+neovim
 networkmanager
 networkmanager-openvpn
 nim
@@ -147,6 +149,7 @@ steam
 sudo
 sysfsutils
 texinfo
+tree-sitter-cli
 ttf-bitstream-vera
 ttf-dejavu
 ttf-jetbrains-mono-nerd

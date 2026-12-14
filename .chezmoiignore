@@ -61,19 +61,5 @@ etc
 # machine-only fish stuff that stays private
 .config/fish/conf.d
 
-# emacs downloads, caches and history, only the .el files and theme are tracked
-.config/emacs/.cache
-.config/emacs/auto-save-list
-.config/emacs/backups
-.config/emacs/custom.el
-.config/emacs/eln-cache
-.config/emacs/elpa
-.config/emacs/games
-.config/emacs/history
-.config/emacs/images
-.config/emacs/places.eld
-.config/emacs/recentf.eld
-.config/emacs/tree-sitter
-
 # personal spell check dictionary
 .config/harper-ls

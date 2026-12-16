@@ -309,6 +309,16 @@ for i = 1, 10 do
         opacity = "1.0 override 1.0 override 1.0 override",
     })
 
+    -- Screenshot editor pops up over the workspace instead of tiling.
+    hl.window_rule({
+        name = "satty-popup",
+        match = { class = "^com\\.gabm\\.satty$" },
+        float = true,
+        center = true,
+        size = { "(monitor_w*0.75)", "(monitor_h*0.75)" },
+        opacity = "1.0 override 1.0 override 1.0 override",
+    })
+
     -- kitty handles its own alpha + blur via ext-background-effect-v1; avoid double opacity.
     hl.window_rule({
         name = "terminal-opacity",

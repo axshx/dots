@@ -33,7 +33,8 @@ Singleton {
     readonly property int radius: 10
     // hyprland draws window borders at gaps_out + gaps_in from the screen edge
     readonly property int edge: 25
-    readonly property int top: 10
+    // match hyprland general:gaps_out, the gap between the bar and the windows below it
+    readonly property int top: 20
 
     // spatial is for things that move or resize, effects for fades and colors
     readonly property var spatial: [0.23, 1, 0.32, 1, 1, 1]

@@ -102,6 +102,7 @@ hl.config({
           size      = 8,
           passes    = 3,
           vibrancy  = 0.1696,
+          popups    = true,
         },
     },
 

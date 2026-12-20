@@ -7,9 +7,6 @@ window.background:not(.dialog) {
 }
 
 .sidebar-shell {
-    margin: 8px;
-    border-right: none;
-    border-radius: 14px;
     background: alpha(@strata_surface, 0.4);
 }
 

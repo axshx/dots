@@ -6,6 +6,7 @@ vim.pack.add({
   "https://github.com/akinsho/bufferline.nvim",
   "https://github.com/nvim-lualine/lualine.nvim",
   "https://github.com/echasnovski/mini.pairs",
+  "https://github.com/echasnovski/mini.files",
   "https://github.com/MeanderingProgrammer/render-markdown.nvim",
   "https://github.com/nvim-treesitter/nvim-treesitter",
 }, { confirm = false })
@@ -68,7 +69,7 @@ require("snacks").setup({
       },
     },
   },
-  explorer = {},
+  explorer = { replace_netrw = false },
   terminal = { win = { height = 0.3 } },
   image = {
     -- wider and taller than any window, so the window is the limit
@@ -90,7 +91,7 @@ require("snacks").setup({
       }, "\n"),
       keys = {
         { key = "o", desc = "open folder", action = folders.pick },
-        { key = "e", desc = "file tree", action = function() Snacks.explorer() end },
+        { key = "e", desc = "files", action = folders.browse },
         { key = "f", desc = "find file", action = function() Snacks.picker.files() end },
         { key = "/", desc = "search", action = function() Snacks.picker.grep() end },
         { key = "r", desc = "recent files", action = function() Snacks.picker.recent() end },
@@ -117,6 +118,21 @@ require("blink.cmp").setup({
 
 require("which-key").setup({ delay = 400, icons = { mappings = false } })
 require("mini.pairs").setup()
+
+require("mini.files").setup({
+  mappings = { synchronize = "<C-s>" },
+  -- deleted files go to ~/.local/share/nvim/mini.files/trash
+  options = { permanent_delete = false },
+  windows = { preview = true, width_preview = 60 },
+})
+vim.api.nvim_create_autocmd("User", {
+  pattern = "MiniFilesBufferCreate",
+  callback = function(event)
+    for key, same_as in pairs({ ["<Esc>"] = "q", ["<Left>"] = "h", ["<Right>"] = "l", ["<CR>"] = "L" }) do
+      vim.keymap.set("n", key, same_as, { buffer = event.data.buf_id, remap = true })
+    end
+  end,
+})
 
 require("bufferline").setup({
   options = {
@@ -180,7 +196,8 @@ map("n", "gT", "previous tab", "<Cmd>BufferLineCyclePrev<CR>")
 map("n", "<C-Tab>", "next tab", "<Cmd>BufferLineCycleNext<CR>")
 map({ "n", "t" }, "<C-`>", "terminal", function() Snacks.terminal.toggle() end)
 
-map("n", "<leader>e", "file tree", function() Snacks.explorer() end)
+map("n", "<leader>e", "files", folders.browse)
+map("n", "<leader>E", "file tree", function() Snacks.explorer() end)
 map("n", "<leader>o", "open folder", folders.pick)
 map("n", "<leader>f", "find file", function() Snacks.picker.files() end)
 map("n", "<leader>/", "search in files", function() Snacks.picker.grep() end)

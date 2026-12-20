@@ -64,7 +64,6 @@ inter-font
 iptables
 iwd
 jq
-kdenlive
 kitty
 less
 lib32-nvidia-utils
@@ -117,7 +116,6 @@ pacman-contrib
 papers
 papirus-icon-theme
 pavucontrol
-perl
 pipewire-alsa
 pipewire-pulse
 pkgfile

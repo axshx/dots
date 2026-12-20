@@ -34,11 +34,20 @@ vim.api.nvim_create_autocmd("FileType", {
 -- language servers
 
 vim.lsp.config("qmlls", { cmd = { "qmlls6" } })
+vim.lsp.config("pyright", {
+  -- pyright only finds a project's .venv by itself when it is activated
+  before_init = function(_, config)
+    local python = (config.root_dir or "") .. "/.venv/bin/python"
+    if vim.fn.executable(python) == 1 then
+      config.settings.python.pythonPath = python
+    end
+  end,
+})
 vim.lsp.config("harper_ls", {
   filetypes = { "markdown" },
   settings = {
     ["harper-ls"] = {
-      dialect = "American",
+      dialect = "Australian",
       linters = {
         AvoidCurses = false,
         UseTitleCase = false,

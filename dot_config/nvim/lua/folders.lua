@@ -20,11 +20,17 @@ function M.open(folder)
   vim.g.RECENT_FOLDERS = folders
 end
 
-local function open_with_tree(folder)
-  M.open(folder)
-  if not Snacks.picker.get({ source = "explorer" })[1] then
-    Snacks.explorer()
+function M.browse()
+  -- nil means it wasn't open
+  if MiniFiles.close() == nil then
+    local file = vim.api.nvim_buf_get_name(0)
+    MiniFiles.open(vim.uv.fs_stat(file) and file or nil)
   end
+end
+
+local function open_and_browse(folder)
+  M.open(folder)
+  MiniFiles.open(folder)
 end
 
 local function all_folders()
@@ -56,7 +62,7 @@ function M.pick()
     format_item = function(folder) return vim.fn.fnamemodify(folder, ":~") end,
   }, function(choice)
     if choice then
-      open_with_tree(choice)
+      open_and_browse(choice)
     end
   end)
 end
@@ -75,7 +81,7 @@ function M.dashboard_items()
     table.insert(items, {
       key = tostring(i),
       desc = vim.fs.basename(folder),
-      action = function() open_with_tree(folder) end,
+      action = function() open_and_browse(folder) end,
     })
   end
   return items

@@ -13,6 +13,10 @@
       "rev": "221ce6b2d999187044529f49da6554a92f740a96",
       "src": "https://github.com/nvim-lualine/lualine.nvim"
     },
+    "mini.files": {
+      "rev": "bf671396edd8b462c98044376582bb3a2ce79a80",
+      "src": "https://github.com/echasnovski/mini.files"
+    },
     "mini.pairs": {
       "rev": "e332261859814c307e72458222070f84b6d6f4e8",
       "src": "https://github.com/echasnovski/mini.pairs"

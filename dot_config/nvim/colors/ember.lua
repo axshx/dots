@@ -131,6 +131,7 @@ local groups = {
   WhichKey = { fg = ember },
   WhichKeySeparator = { fg = faint },
   WhichKeyDesc = { fg = fg },
+  MiniFilesCursorLine = { bg = sel },
   SnacksPickerMatch = { fg = ember, bold = true },
   SnacksPickerDir = { fg = dim },
   SnacksPickerTree = { fg = sel },

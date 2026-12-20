@@ -122,7 +122,6 @@ pkgfile
 plocate
 poppler-glib
 power-profiles-daemon
-prismlauncher
 proton-vpn-gtk-app
 pv
 pyright

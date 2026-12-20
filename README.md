@@ -41,3 +41,4 @@ systemctl --user enable $(cat ~/dots/system/services-user.txt)
 - rot's own state (launcher counts, notification history) lives in `~/.local/state/rot/`, untracked
 - private fish stuff goes in `~/.config/fish/conf.d/local.fish`, which is ignored
 - deleting a config folder doesn't untrack it, `chezmoi forget` it
+- temp: strata-bin pinned to 1.2.2 (`IgnorePkg` in `etc/pacman.conf`) since 1.3+ ignores `style.css`. unpin and move the sidebar to `overrides.toml` once https://github.com/lgse/strata/issues/3443 lands

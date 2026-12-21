@@ -20,6 +20,8 @@ PanelWindow {
     property Item shown: null
     // 0 closed, 1 open
     property real openness: 0
+    // the sheet has drawn a frame, so its glass covers the bar's
+    property bool covered: false
 
     onLaunchingChanged: {
         if (launching) {
@@ -72,27 +74,24 @@ PanelWindow {
         onCleared: root.drop = null
     }
 
-    // the bar's outline, left open along the bottom where the drop joins it; half pixels keep the 1px strokes crisp
-    function barPath() {
+    // the bar's outline, from the drop's left edge clockwise to its right edge; half pixels keep the 1px strokes crisp
+    function barPath(l, rt) {
         const x0 = panel.x + 0.5, y0 = panel.y + 0.5, x1 = x0 + panel.width - 1, y1 = y0 + panel.height - 1, r = Theme.radius;
-        const gap = dropArea.height > 0.5 ? dropEdges() : { l: x0 + r, rt: x0 + r, f: 0 };
-        return `M ${gap.l - gap.f} ${y1} L ${x0 + r} ${y1} A ${r} ${r} 0 0 1 ${x0} ${y1 - r} L ${x0} ${y0 + r} A ${r} ${r} 0 0 1 ${x0 + r} ${y0}`
-            + ` L ${x1 - r} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y0 + r} L ${x1} ${y1 - r} A ${r} ${r} 0 0 1 ${x1 - r} ${y1} L ${gap.rt + gap.f} ${y1}`;
+        return `M ${l} ${y1} L ${x0 + r} ${y1} A ${r} ${r} 0 0 1 ${x0} ${y1 - r} L ${x0} ${y0 + r} A ${r} ${r} 0 0 1 ${x0 + r} ${y0}`
+            + ` L ${x1 - r} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y0 + r} L ${x1} ${y1 - r} A ${r} ${r} 0 0 1 ${x1 - r} ${y1} L ${rt} ${y1}`;
     }
 
-    function dropEdges() {
-        const l = Math.round(dropArea.x) + 0.5;
-        return { l: l, rt: l + Math.round(dropArea.width) - 1, f: Math.min(fillet, dropArea.height / 2) };
-    }
-
-    function dropPath() {
-        const { l, rt, f } = dropEdges();
+    // the bar and the drop hanging out of it as one shape, so they blur as one
+    function sheetPath() {
+        if (dropArea.height <= 0.5)
+            return barPath(panel.x + panel.width / 2, panel.x + panel.width / 2) + " Z";
+        const l = Math.round(dropArea.x) + 0.5, rt = l + Math.round(dropArea.width) - 1, f = Math.min(fillet, dropArea.height / 2);
         const h = dropArea.height, y1 = panel.y + panel.height - 0.5, b = y1 + Math.round(h), c = Math.min(corner, h / 2);
-        return `M ${rt + f} ${y1} A ${f} ${f} 0 0 0 ${rt} ${y1 + f} L ${rt} ${b - c} A ${c} ${c} 0 0 1 ${rt - c} ${b}`
-            + ` L ${l + c} ${b} A ${c} ${c} 0 0 1 ${l} ${b - c} L ${l} ${y1 + f} A ${f} ${f} 0 0 0 ${l - f} ${y1}`;
+        return barPath(l - f, rt + f) + ` A ${f} ${f} 0 0 0 ${rt} ${y1 + f} L ${rt} ${b - c} A ${c} ${c} 0 0 1 ${rt - c} ${b}`
+            + ` L ${l + c} ${b} A ${c} ${c} 0 0 1 ${l} ${b - c} L ${l} ${y1 + f} A ${f} ${f} 0 0 0 ${l - f} ${y1} Z`;
     }
 
-    Glass { path: root.barPath() }
+    Glass { visible: !root.covered; path: root.barPath(panel.x + panel.width / 2, panel.x + panel.width / 2) + " Z" }
 
     // drops get their own fullscreen window, mapped only while one is out, since it holds over 100 MiB of vram;
     // hyprland stretches the old frame when a window resizes, so the bar's window keeps its size
@@ -101,7 +100,8 @@ PanelWindow {
 
         screen: root.modelData
         visible: root.drop !== null || root.openness > 0
-        WlrLayershell.namespace: "rot-bar"
+        onVisibleChanged: if (!visible) root.covered = false
+        WlrLayershell.namespace: "rot-drop"
         WlrLayershell.keyboardFocus: root.drop === launcherDrop ? WlrKeyboardFocus.Exclusive : root.drop ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
         anchors { top: true; bottom: true; left: true; right: true }
         exclusionMode: ExclusionMode.Ignore
@@ -109,6 +109,11 @@ PanelWindow {
         mask: Region {
             item: catcher
             Region { item: dropArea }
+        }
+
+        Connections {
+            target: catcher.Window.window
+            function onFrameSwapped() { root.covered = sheet.visible; }
         }
 
         MouseArea {
@@ -119,7 +124,7 @@ PanelWindow {
             onClicked: root.drop = null
         }
 
-        Glass { visible: dropArea.height > 0.5; path: root.dropPath() }
+        Glass { path: root.sheetPath() }
 
         Item {
             id: dropArea

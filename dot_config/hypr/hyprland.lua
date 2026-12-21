@@ -114,12 +114,19 @@ hl.config({
 hl.layer_rule({
     name = "rot",
     match = {
-        namespace = "^rot-(bar|osd|launcher|notifs|capture|polkit)$",
+        namespace = "^rot-(bar|drop|osd|launcher|notifs|capture|polkit)$",
     },
     no_anim = true,
     ignore_alpha = 0.5,
     blur = true,
     blur_popups = true,
+})
+
+-- higher order draws first, keeping the popouts' glass under the bar's icons
+hl.layer_rule({
+    name = "rot-drop",
+    match = { namespace = "^rot-drop$" },
+    order = 1,
 })
 
 -- error: wide color gamut is enabled but the display is not in 10bit mode

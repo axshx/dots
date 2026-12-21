@@ -22,6 +22,7 @@ PanelWindow {
     property real openness: 0
     // the sheet has drawn a frame, so its glass covers the bar's
     property bool covered: false
+    readonly property bool closed: drop === null && openness === 0
 
     onLaunchingChanged: {
         if (launching) {
@@ -91,7 +92,12 @@ PanelWindow {
             + ` L ${l + c} ${b} A ${c} ${c} 0 0 1 ${l} ${b - c} L ${l} ${y1 + f} A ${f} ${f} 0 0 0 ${l - f} ${y1} Z`;
     }
 
-    Glass { visible: !root.covered; path: root.barPath(panel.x + panel.width / 2, panel.x + panel.width / 2) + " Z" }
+    Glass { id: glass; visible: !root.covered || root.closed; path: root.barPath(panel.x + panel.width / 2, panel.x + panel.width / 2) + " Z" }
+
+    Connections {
+        target: glass.Window.window
+        function onFrameSwapped() { if (root.closed) root.covered = false; }
+    }
 
     // drops get their own fullscreen window, mapped only while one is out, since it holds over 100 MiB of vram;
     // hyprland stretches the old frame when a window resizes, so the bar's window keeps its size
@@ -99,8 +105,8 @@ PanelWindow {
         id: sheet
 
         screen: root.modelData
-        visible: root.drop !== null || root.openness > 0
-        onVisibleChanged: if (!visible) root.covered = false
+        // stays up until the bar has drawn its own glass again
+        visible: !root.closed || root.covered
         WlrLayershell.namespace: "rot-drop"
         WlrLayershell.keyboardFocus: root.drop === launcherDrop ? WlrKeyboardFocus.Exclusive : root.drop ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
         anchors { top: true; bottom: true; left: true; right: true }
@@ -113,7 +119,7 @@ PanelWindow {
 
         Connections {
             target: catcher.Window.window
-            function onFrameSwapped() { root.covered = sheet.visible; }
+            function onFrameSwapped() { if (!root.closed) root.covered = true; }
         }
 
         MouseArea {

@@ -46,6 +46,7 @@ gamescope
 git
 github-cli
 glances
+gnome-boxes
 gopls
 gpu-screen-recorder
 grim

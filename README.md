@@ -41,4 +41,5 @@ systemctl --user enable $(cat ~/dots/system/services-user.txt)
 - rot's own state (launcher counts, notification history) lives in `~/.local/state/rot/`, untracked
 - private fish stuff goes in `~/.config/fish/conf.d/local.fish`, which is ignored
 - deleting a config folder doesn't untrack it, `chezmoi forget` it
+- uninstall sunbird (discord mod, comes with its own discord): `curl -fsSL https://assets.sunbird.tools/plugins/install-discord.sh | sh -s -- --uninstall`, then `chezmoi forget ~/.local/share/discord-phoenix` and `rm -r ~/.local/share/discord-phoenix`
 - temp: strata-bin pinned to 1.2.2 (`IgnorePkg` in `etc/pacman.conf`) since 1.3+ ignores `style.css`. unpin and move the sidebar to `overrides.toml` once https://github.com/lgse/strata/issues/3443 lands

@@ -129,6 +129,13 @@ hl.layer_rule({
     order = 1,
 })
 
+-- slurp's selection box would still be fading out when grim takes the screenshot
+hl.layer_rule({
+    name = "slurp",
+    match = { namespace = "^selection$" },
+    no_anim = true,
+})
+
 -- error: wide color gamut is enabled but the display is not in 10bit mode
 -- without this, full screen would turn the monitor off then on again
 hl.config({

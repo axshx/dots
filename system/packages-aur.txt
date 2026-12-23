@@ -1,5 +1,6 @@
 ab-download-manager
 antigravity-cli
+archon-lite-bin
 brave-bin
 bun-bin
 canaryfetch

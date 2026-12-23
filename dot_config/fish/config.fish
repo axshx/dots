@@ -4,6 +4,7 @@ function fish_greeting
     fastfetch
     canaryfetch
     echo (set_color brblack)"dots last committed "(git -C ~/dots log -1 --format=%cr)", run chezmoi re-add"(set_color normal)
+    echo (set_color brblack)"journal last synced "(git -C ~/Documents/journal log -1 --format=%cr origin/main)", run jsync"(set_color normal)
 end
 
 # same look as the zsh prompt: [user@host] ~/full/path (branch)* %
@@ -25,3 +26,5 @@ function fish_prompt
 
     echo -n (set_color green)"[$USER@$hostname]" (set_color blue)(prompt_pwd --dir-length=0)$git (set_color yellow)$symbol(set_color normal)' '
 end
+
+alias kest /mnt/projects/kest/target/debug/kest

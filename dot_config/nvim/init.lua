@@ -62,14 +62,7 @@ end
 require("snacks").setup({
   bigfile = {},
   input = {},
-  picker = {
-    sources = {
-      explorer = {
-        layout = { layout = { width = 30 } },
-      },
-    },
-  },
-  explorer = { replace_netrw = false },
+  picker = {},
   terminal = { win = { height = 0.3 } },
   image = {
     -- wider and taller than any window, so the window is the limit
@@ -121,7 +114,7 @@ require("mini.pairs").setup()
 
 require("mini.files").setup({
   mappings = { synchronize = "<C-s>" },
-  -- deleted files go to ~/.local/share/nvim/mini.files/trash
+  -- files deleted with <C-s> go to ~/.local/share/nvim/mini.files/trash
   options = { permanent_delete = false },
   windows = { preview = true, width_preview = 60 },
 })
@@ -130,6 +123,10 @@ vim.api.nvim_create_autocmd("User", {
   callback = function(event)
     for key, same_as in pairs({ ["<Esc>"] = "q", ["<Left>"] = "h", ["<Right>"] = "l", ["<CR>"] = "L" }) do
       vim.keymap.set("n", key, same_as, { buffer = event.data.buf_id, remap = true })
+    end
+    local files = require("files")
+    for key, action in pairs({ a = files.add, r = files.rename, c = files.copy, d = files.delete }) do
+      vim.keymap.set("n", key, action, { buffer = event.data.buf_id, nowait = true })
     end
   end,
 })
@@ -142,7 +139,6 @@ require("bufferline").setup({
     always_show_bufferline = false,
     close_command = function(buf) Snacks.bufdelete(buf) end,
     right_mouse_command = false,
-    offsets = { { filetype = "snacks_layout_box" } },
   },
 })
 
@@ -197,7 +193,6 @@ map("n", "<C-Tab>", "next tab", "<Cmd>BufferLineCycleNext<CR>")
 map({ "n", "t" }, "<C-`>", "terminal", function() Snacks.terminal.toggle() end)
 
 map("n", "<leader>e", "files", folders.browse)
-map("n", "<leader>E", "file tree", function() Snacks.explorer() end)
 map("n", "<leader>o", "open folder", folders.pick)
 map("n", "<leader>f", "find file", function() Snacks.picker.files() end)
 map("n", "<leader>/", "search in files", function() Snacks.picker.grep() end)

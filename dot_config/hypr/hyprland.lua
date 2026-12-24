@@ -69,13 +69,13 @@ end)
 -- https://wiki.hypr.land/Configuring/Basics/Variables/
 hl.config({
     general = {
-        gaps_in  = 5,
-        gaps_out = 20,
+        gaps_in  = 0,
+        gaps_out = 0,
 
-        border_size = 1,
+        border_size = 0,
 
         col = {
-            active_border   = "0xff6e6a60",
+            active_border   = "0xff46443e",
             inactive_border = "0xff2b2a27",
         },
         resize_on_border = false,
@@ -84,7 +84,7 @@ hl.config({
     },
 
     decoration = {
-        rounding       = 10, -- 10
+        rounding       = 0, -- 10
         rounding_power = 2,
 
         active_opacity   = 0.9,
@@ -122,7 +122,14 @@ hl.layer_rule({
     blur_popups = true,
 })
 
--- higher order draws first, keeping the popouts' glass under the bar's icons
+-- blur only the wallpaper, like tiled windows do, so the bar matches them
+hl.layer_rule({
+    name = "rot-xray",
+    match = { namespace = "^rot-(bar|drop)$" },
+    xray = true,
+})
+
+-- higher order draws first, keeping the popouts' shadows under the bar
 hl.layer_rule({
     name = "rot-drop",
     match = { namespace = "^rot-drop$" },
@@ -253,6 +260,8 @@ hl.bind("SUPER + SHIFT + S", hl.dsp.exec_cmd("qs -c rot ipc call capture toggle"
 -- maximize + fullscreen
 hl.bind(mainMod .. " + SHIFT  + F", hl.dsp.window.fullscreen({ action = "toggle" }))
 hl.bind(mainMod .. " + F", hl.dsp.layout("colresize +conf"))
+hl.bind(mainMod .. " + minus", hl.dsp.layout("colresize -0.1"), { repeating = true })
+hl.bind(mainMod .. " + equal", hl.dsp.layout("colresize +0.1"), { repeating = true })
 
 -- move focus
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
@@ -324,6 +333,13 @@ for i = 1, 10 do
         opacity = "1.0 override 1.0 override 1.0 override",
     })
 
+    -- kitty.conf sets background_opacity, which keeps the text opaque.
+    hl.window_rule({
+        name = "kitty-opaque",
+        match = { class = "^kitty$" },
+        opacity = "1.0 override 1.0 override 1.0 override",
+    })
+
     -- Screenshot editor pops up over the workspace instead of tiling.
     hl.window_rule({
         name = "satty-popup",
@@ -331,13 +347,6 @@ for i = 1, 10 do
         float = true,
         center = true,
         size = { "(monitor_w*0.75)", "(monitor_h*0.75)" },
-        opacity = "1.0 override 1.0 override 1.0 override",
-    })
-
-    -- kitty handles its own alpha + blur via ext-background-effect-v1; avoid double opacity.
-    hl.window_rule({
-        name = "terminal-opacity",
-        match = { class = "^kitty$" },
         opacity = "1.0 override 1.0 override 1.0 override",
     })
 

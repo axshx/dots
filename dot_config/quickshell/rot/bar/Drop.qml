@@ -2,7 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import qs
 
-// a panel that droops out of the bar under its target; the bar draws its background and carries it between drops
+// a panel that hangs from the bar under its target; the bar draws its background and carries it between drops
 Item {
     id: root
 
@@ -38,7 +38,7 @@ Item {
     }
 
     anchors.horizontalCenter: parent?.horizontalCenter
-    // slides down out of the bar while opening, then stays put while the panel resizes around it
+    // slides down with the panel's bottom edge while opening, then stays put while the panel resizes around it
     y: bar ? (bar.openness - 1) * parent.contentHeight : 0
     implicitWidth: (contentWidth + 28) * s
     implicitHeight: column.implicitHeight + 28 * s

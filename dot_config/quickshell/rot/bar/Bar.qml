@@ -12,16 +12,12 @@ PanelWindow {
     required property var launcher
     readonly property real s: Config.scaleFor(modelData.name)
     readonly property bool launching: launcher.open && launcher.openOn === modelData
-    readonly property int barHeight: Math.round(34 * s)
-    readonly property real fillet: 8 * s
-    readonly property real corner: Theme.radius + 2
+    readonly property int barHeight: Math.round(30 * s)
     // the open drop, and the last one shown, which keeps its size while the panel closes
     property Item drop: null
     property Item shown: null
     // 0 closed, 1 open
     property real openness: 0
-    // the sheet has drawn a frame, so its glass covers the bar's
-    property bool covered: false
     readonly property bool closed: drop === null && openness === 0
 
     onLaunchingChanged: {
@@ -75,38 +71,13 @@ PanelWindow {
         onCleared: root.drop = null
     }
 
-    // the bar's outline, from the drop's left edge clockwise to its right edge; half pixels keep the 1px strokes crisp
-    function barPath(l, rt) {
-        const x0 = panel.x + 0.5, y0 = panel.y + 0.5, x1 = x0 + panel.width - 1, y1 = y0 + panel.height - 1, r = Theme.radius;
-        return `M ${l} ${y1} L ${x0 + r} ${y1} A ${r} ${r} 0 0 1 ${x0} ${y1 - r} L ${x0} ${y0 + r} A ${r} ${r} 0 0 1 ${x0 + r} ${y0}`
-            + ` L ${x1 - r} ${y0} A ${r} ${r} 0 0 1 ${x1} ${y0 + r} L ${x1} ${y1 - r} A ${r} ${r} 0 0 1 ${x1 - r} ${y1} L ${rt} ${y1}`;
-    }
-
-    // the bar and the drop hanging out of it as one shape, so they blur as one
-    function sheetPath() {
-        if (dropArea.height <= 0.5)
-            return barPath(panel.x + panel.width / 2, panel.x + panel.width / 2) + " Z";
-        const l = Math.round(dropArea.x) + 0.5, rt = l + Math.round(dropArea.width) - 1, f = Math.min(fillet, dropArea.height / 2);
-        const h = dropArea.height, y1 = panel.y + panel.height - 0.5, b = y1 + Math.round(h), c = Math.min(corner, h / 2);
-        return barPath(l - f, rt + f) + ` A ${f} ${f} 0 0 0 ${rt} ${y1 + f} L ${rt} ${b - c} A ${c} ${c} 0 0 1 ${rt - c} ${b}`
-            + ` L ${l + c} ${b} A ${c} ${c} 0 0 1 ${l} ${b - c} L ${l} ${y1 + f} A ${f} ${f} 0 0 0 ${l - f} ${y1} Z`;
-    }
-
-    Glass { id: glass; visible: !root.covered || root.closed; path: root.barPath(panel.x + panel.width / 2, panel.x + panel.width / 2) + " Z" }
-
-    Connections {
-        target: glass.Window.window
-        function onFrameSwapped() { if (root.closed) root.covered = false; }
-    }
-
     // drops get their own fullscreen window, mapped only while one is out, since it holds over 100 MiB of vram;
     // hyprland stretches the old frame when a window resizes, so the bar's window keeps its size
     PanelWindow {
         id: sheet
 
         screen: root.modelData
-        // stays up until the bar has drawn its own glass again
-        visible: !root.closed || root.covered
+        visible: !root.closed
         WlrLayershell.namespace: "rot-drop"
         WlrLayershell.keyboardFocus: root.drop === launcherDrop ? WlrKeyboardFocus.Exclusive : root.drop ? WlrKeyboardFocus.OnDemand : WlrKeyboardFocus.None
         anchors { top: true; bottom: true; left: true; right: true }
@@ -117,11 +88,6 @@ PanelWindow {
             Region { item: dropArea }
         }
 
-        Connections {
-            target: catcher.Window.window
-            function onFrameSwapped() { if (!root.closed) root.covered = true; }
-        }
-
         MouseArea {
             id: catcher
             y: panel.y + panel.height
@@ -130,20 +96,36 @@ PanelWindow {
             onClicked: root.drop = null
         }
 
-        Glass { path: root.sheetPath() }
-
+        // cuts the shadow off at the bar, so the panel looks like part of it
         Item {
+            y: dropArea.y
+            width: parent.width
+            height: parent.height - y
+            clip: true
+
+            Shadow {
+                x: dropArea.x
+                width: dropArea.width
+                height: dropArea.height
+                radius: dropArea.radius
+                opacity: root.openness
+            }
+        }
+
+        Rectangle {
             id: dropArea
 
             property real contentHeight: root.shown?.implicitHeight ?? 0
             readonly property real center: root.shown?.target ? root.shown.target.mapToItem(panel, root.shown.target.width / 2, 0).x + panel.x : panel.x + panel.width / 2
-            readonly property real minX: panel.x + Theme.radius + root.fillet
-            readonly property real maxX: panel.x + panel.width - Theme.radius - root.fillet - width
 
-            x: Math.max(minX, Math.min(maxX, center - width / 2))
+            // whole pixels keep the edges crisp
+            x: Math.round(Math.max(0, Math.min(root.width - width, center - width / 2)))
             y: panel.y + panel.height
-            width: root.shown?.implicitWidth ?? 0
-            height: contentHeight * root.openness
+            width: Math.round(root.shown?.implicitWidth ?? 0)
+            // unrolls at full opacity, since hyprland drops the blur below half
+            height: Math.round(contentHeight * root.openness)
+            radius: Theme.radius
+            color: Theme.glass
             clip: true
 
             // moving between drops slides and resizes the open panel; opening from closed starts in place
@@ -160,7 +142,7 @@ PanelWindow {
         }
     }
 
-    Item {
+    Rectangle {
         id: panel
 
         // drops inside the bar's buttons look these up, since the window isn't part of the item tree
@@ -171,6 +153,8 @@ PanelWindow {
         y: Theme.top
         width: parent.width - Theme.edge * 2
         height: root.barHeight
+        radius: Theme.radius
+        color: Theme.glass
 
         RowLayout {
             anchors.left: parent.left

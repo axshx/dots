@@ -17,7 +17,7 @@ Singleton {
     readonly property color surface: Qt.tint(background, withAlpha(foreground, 0.06))
     readonly property color surfaceHigh: Qt.tint(background, withAlpha(foreground, 0.12))
     // translucent fill for the bar and floating panels, blurred by hyprland
-    readonly property color glass: withAlpha(background, 0.62)
+    readonly property color glass: withAlpha(background, 0.9)
     // hairline around the bar and floating panels
     readonly property color line: withAlpha(foreground, 0.13)
     readonly property color text: foreground
@@ -30,11 +30,11 @@ Singleton {
     readonly property string font: "Noto Sans"
     readonly property int fontSize: 14
     // match hyprland decoration:rounding
-    readonly property int radius: 10
+    readonly property int radius: 0
     // hyprland draws window borders at gaps_out + gaps_in from the screen edge
-    readonly property int edge: 25
+    readonly property int edge: -1
     // match hyprland general:gaps_out, the gap between the bar and the windows below it
-    readonly property int top: 20
+    readonly property int top: -1
 
     // spatial is for things that move or resize, effects for fades and colors
     readonly property var spatial: [0.23, 1, 0.32, 1, 1, 1]

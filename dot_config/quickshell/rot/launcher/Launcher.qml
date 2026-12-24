@@ -23,13 +23,10 @@ Scope {
     readonly property var apps: DesktopEntries.applications.values.filter(a => !a.noDisplay)
     readonly property var results: clipboard ? clipResults(query) : appResults(query)
 
-    onResultsChanged: selected = results.findIndex(r => r.kind !== "header")
+    onResultsChanged: selected = 0
 
-    // moves the selection by one result, skipping section labels
     function step(dir) {
-        let i = selected + dir;
-        while (results[i]?.kind === "header")
-            i += dir;
+        const i = selected + dir;
         if (i >= 0 && i < results.length) {
             selected = i;
             // only keys scroll the list; hover selects too, and scrolling to it would fight the wheel
@@ -40,7 +37,7 @@ Scope {
     function show(clip) {
         clipboard = clip;
         input.text = "";
-        selected = results.findIndex(r => r.kind !== "header");
+        selected = 0;
         pointer = null;
         if (!open)
             openOn = Quickshell.screens.find(sc => sc.name === Hyprland.focusedMonitor?.name) ?? Quickshell.screens[0];
@@ -88,19 +85,14 @@ Scope {
 
     function appResults(query) {
         const q = query.trim().toLowerCase();
+        if (!q)
+            return [];
         const counts = usage.counts;
         const out = [];
         const value = calc(q);
         if (value !== null)
             out.push({ kind: "calc", title: value, caption: "Copy result", icon: "calculator", value: value });
         const row = a => ({ kind: "app", title: a.name, caption: a.genericName || a.comment, icon: a.icon, app: a });
-        if (!q) {
-            const frequent = apps.filter(a => counts[a.id]).sort((a, b) => counts[b.id] - counts[a.id]).slice(0, 8);
-            if (frequent.length)
-                out.push({ kind: "header", title: "Frequently Used" }, ...frequent.map(row));
-            out.push({ kind: "header", title: "All Apps" });
-            return out.concat(apps.slice().sort((a, b) => a.name.localeCompare(b.name)).map(row));
-        }
         if (q.startsWith("clip"))
             out.push({ kind: "mode", title: "Clipboard History", caption: "Search copied text and images", icon: "clipboard" });
         const ranked = apps.map(a => ({ a: a, s: score(a, q) })).filter(x => x.s >= 0);
@@ -242,7 +234,7 @@ Scope {
             Item {
                 Layout.fillWidth: true
                 visible: list.count > 0
-                implicitHeight: Math.min(list.contentHeight, 8 * 40 * window.s)
+                implicitHeight: Math.min(list.count, 8) * 40 * window.s
 
                 ListView {
                     id: list

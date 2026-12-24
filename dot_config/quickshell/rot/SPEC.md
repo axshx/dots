@@ -30,15 +30,15 @@ Quickshell desktop shell for Hyprland.
 - No media card.
 
 ## Popover design
-- Every popover is a panel of cards. Three text styles only: title (semibold), body, caption (smaller, dimmed). Icons sit on soft rounded tiles, brighter when on. One slider style: thin track, knob, icon at each end; values sit top-right of their row in caption style.
+- Popovers hang flush from the bar, under the button that opened them, and unroll downwards. No outline; a shadow on the sides and bottom only. Each is a panel of cards. Three text styles only: title (semibold), body, caption (smaller, dimmed). Icons sit on soft rounded tiles, brighter when on. One slider style: thin track, knob, icon at each end; values sit top-right of their row in caption style.
 - Panels live in one fullscreen window per screen, mapped only while one is open: keeping it mapped holds ~125 MiB of vram, and Hyprland stretches the old frame when a window resizes, so the bar's window keeps its size. Starting `ddcutil` freezes the shell for ~300ms, so brightness is read after the panel has opened.
 
 ## Launcher (`SUPER+Space`)
-- Spotlight-style: centered search box, results grow below.
+- Spotlight-style: search box hanging from the middle of the bar; results grow below.
 - Apps: fuzzy match ranked by launch frequency (stored locally).
 - Calculator result on top; enter copies it.
 - Clipboard mode (`clip` or tab): cliphist history with search and image thumbnails; enter copies (no auto-paste).
-- Empty query: "Frequently Used" then "All Apps" (alphabetical, scrollable) so every installed app can be browsed.
+- Empty query: only the search box.
 - Toggled over IPC (`qs -c rot ipc call launcher toggle`).
 - Clipboard history comes from two autostarted watchers (`wl-paste --type text|image --watch cliphist store`); browser `<img>` html lines are hidden.
 - No web or file search.

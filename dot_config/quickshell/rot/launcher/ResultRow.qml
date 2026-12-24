@@ -8,7 +8,7 @@ import qs.bar
 Item {
     id: root
 
-    // { kind: "app" | "calc" | "mode" | "clip" | "header", title, caption, icon, image }
+    // { kind: "app" | "calc" | "mode" | "clip", title, caption, icon, image }
     required property var modelData
     required property int index
     property real s: 1
@@ -17,15 +17,7 @@ Item {
     signal hovered(point position)
 
     width: ListView.view.width
-    implicitHeight: modelData.kind === "header" ? 28 * s : 40 * s
-
-    Caption {
-        visible: root.modelData.kind === "header"
-        anchors { left: parent.left; bottom: parent.bottom; leftMargin: 10 * root.s; bottomMargin: 4 * root.s }
-        s: root.s
-        font.weight: Font.DemiBold
-        text: root.modelData.title
-    }
+    implicitHeight: 40 * s
 
     Rectangle {
         anchors.fill: parent
@@ -35,7 +27,6 @@ Item {
     }
 
     RowLayout {
-        visible: root.modelData.kind !== "header"
         anchors { fill: parent; leftMargin: 10 * root.s; rightMargin: 10 * root.s }
         spacing: 12 * root.s
 
@@ -80,7 +71,6 @@ Item {
 
     MouseArea {
         anchors.fill: parent
-        enabled: root.modelData.kind !== "header"
         hoverEnabled: true
         onPositionChanged: m => root.hovered(mapToItem(null, m.x, m.y))
         onClicked: root.activated()

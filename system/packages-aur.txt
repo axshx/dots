@@ -4,6 +4,7 @@ archon-lite-bin
 brave-bin
 bun-bin
 canaryfetch
+cavif-bin
 claude-code
 equrv
 heroic-games-launcher

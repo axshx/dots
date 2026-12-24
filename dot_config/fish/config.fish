@@ -1,4 +1,5 @@
 fish_add_path ~/.local/bin ~/.npm-global/bin
+set -gx AGY_CLI_HIDE_ACCOUNT_INFO 1
 
 function fish_greeting
     fastfetch

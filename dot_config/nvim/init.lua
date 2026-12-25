@@ -115,6 +115,7 @@ require("mini.files").setup({
   options = { permanent_delete = false },
   windows = { preview = true, width_preview = 60 },
 })
+require("git_signs")
 vim.api.nvim_create_autocmd("User", {
   pattern = "MiniFilesBufferCreate",
   callback = function(event)

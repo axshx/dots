@@ -1,6 +1,9 @@
 fish_add_path ~/.local/bin ~/.npm-global/bin
 set -gx AGY_CLI_HIDE_ACCOUNT_INFO 1
 
+set -gx EDITOR nvim
+set -gx VISUAL nvim
+
 function fish_greeting
     fastfetch
     canaryfetch

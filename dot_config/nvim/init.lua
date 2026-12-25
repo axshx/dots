@@ -122,7 +122,7 @@ vim.api.nvim_create_autocmd("User", {
       vim.keymap.set("n", key, same_as, { buffer = event.data.buf_id, remap = true })
     end
     local files = require("files")
-    for key, action in pairs({ a = files.add, r = files.rename, c = files.copy, d = files.delete }) do
+    for key, action in pairs({ f = files.find, a = files.add, r = files.rename, c = files.copy, d = files.delete }) do
       vim.keymap.set("n", key, action, { buffer = event.data.buf_id, nowait = true })
     end
   end,

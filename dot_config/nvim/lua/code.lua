@@ -2,7 +2,7 @@
 
 require("nvim-treesitter").install({
   "rust", "python", "typescript", "tsx", "javascript", "json", "go", "gomod", "cpp", "bash", "fish",
-  "css", "html", "toml", "yaml", "dockerfile", "qmljs", "regex",
+  "css", "html", "toml", "yaml", "dockerfile", "qmljs", "regex", "nim",
 })
 
 vim.api.nvim_create_autocmd("FileType", {
@@ -57,7 +57,18 @@ vim.lsp.config("harper_ls", {
     },
   },
 })
-vim.lsp.enable({ "rust_analyzer", "pyright", "ts_ls", "gopls", "clangd", "qmlls", "harper_ls" })
+vim.lsp.config("nim_langserver", {
+  handlers = {
+    ["textDocument/publishDiagnostics"] = function(err, result, ctx)
+      -- it sends null here, which makes nvim's problem popup fail
+      for _, problem in ipairs(result.diagnostics) do
+        problem.relatedInformation = nil
+      end
+      vim.lsp.diagnostic.on_publish_diagnostics(err, result, ctx)
+    end,
+  },
+})
+vim.lsp.enable({ "rust_analyzer", "pyright", "ts_ls", "gopls", "clangd", "qmlls", "harper_ls", "nim_langserver" })
 
 vim.diagnostic.config({
   virtual_text = true,

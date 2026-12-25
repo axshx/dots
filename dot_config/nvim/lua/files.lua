@@ -45,6 +45,56 @@ local function rename_buffers(from, to)
   end
 end
 
+local function show(path)
+  local branch = { vim.fn.getcwd() }
+  for part in vim.gsplit(path, "/") do
+    table.insert(branch, vim.fs.joinpath(branch[#branch], part))
+  end
+  MiniFiles.set_branch(branch, { depth_focus = #branch - 1 })
+end
+
+-- the columns follow what is typed, enter opens the file, esc stays on it
+function M.find()
+  local files = vim.tbl_map(function(path)
+    return { path = path, name = vim.fs.basename(path) }
+  end, vim.fn.systemlist({ "fd", "--type", "f" }))
+  local query, matches, choice = "", {}, 1
+  local next_match = { [vim.keycode("<C-j>")] = 1, [vim.keycode("<Down>")] = 1, [vim.keycode("<C-k>")] = -1, [vim.keycode("<Up>")] = -1 }
+
+  while true do
+    local count = query == "" and "" or ("  %d/%d"):format(math.min(choice, #matches), #matches)
+    vim.cmd.redraw()
+    vim.api.nvim_echo({ { "Find: " .. query }, { count, "Comment" } }, false, {})
+    -- fails on ctrl+c
+    local ok, key = pcall(vim.fn.getcharstr)
+    if not ok or key == vim.keycode("<Esc>") then
+      break
+    elseif key == vim.keycode("<CR>") then
+      if matches[1] then
+        MiniFiles.go_in({ close_on_file = true })
+        break
+      end
+    elseif next_match[key] then
+      if matches[1] then
+        choice = (choice - 1 + next_match[key]) % #matches + 1
+        show(matches[choice].path)
+      end
+    elseif key == vim.keycode("<BS>") or vim.fn.strtrans(key) == key then
+      query = key == vim.keycode("<BS>") and vim.fn.strcharpart(query, 0, vim.fn.strchars(query) - 1) or query .. key
+      matches = vim.fn.matchfuzzy(files, query, { key = "name", limit = 100 })
+      if not matches[1] then
+        matches = vim.fn.matchfuzzy(files, query, { key = "path", limit = 100 })
+      end
+      choice = 1
+      if query ~= "" and matches[1] then
+        show(matches[1].path)
+      end
+    end
+  end
+  vim.cmd.redraw()
+  vim.api.nvim_echo({ { "" } }, false, {})
+end
+
 function M.add()
   local name = vim.fn.input("New file (end with / for a folder): ")
   local path = vim.fs.joinpath(current_folder(), name)

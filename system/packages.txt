@@ -42,6 +42,7 @@ ffmpeg4.4
 ffmpegthumbnailer
 fish
 fwupd
+fzf
 gamescope
 git
 github-cli

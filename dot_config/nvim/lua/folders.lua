@@ -25,6 +25,8 @@ function M.browse()
   if MiniFiles.close() == nil then
     local file = vim.api.nvim_buf_get_name(0)
     MiniFiles.open(vim.uv.fs_stat(file) and file or nil)
+    -- shows the parent folders as columns too
+    MiniFiles.reveal_cwd()
   end
 end
 

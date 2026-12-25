@@ -18,6 +18,7 @@ btrfs-progs
 cantarell-fonts
 chezmoi
 cliphist
+cmake
 cryptsetup
 ddcutil
 device-mapper
@@ -150,6 +151,7 @@ steam
 sudo
 sysfsutils
 texinfo
+tokei
 tree-sitter-cli
 ttf-bitstream-vera
 ttf-dejavu

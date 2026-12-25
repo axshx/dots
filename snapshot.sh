@@ -29,11 +29,6 @@ for f in "${etc_files[@]}"; do
     install -Dm644 "$f" "$dots$f"
 done
 
-# zed rewrites its settings and keeps ssh hosts in them, so only a stripped copy goes in
-sed -E '/^\s*\/\//d' ~/.config/zed/settings.json \
-    | sed -zE 's/,(\s*[]}])/\1/g' \
-    | jq 'del(.ssh_connections)' > "$dots/dot_config/zed/settings.json"
-
 new_etc=$(
     {
         pacman -Qii | awk '/^MODIFIED/ {print $2}'

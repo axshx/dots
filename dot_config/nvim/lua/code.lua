@@ -128,7 +128,7 @@ vim.api.nvim_create_autocmd("LspAttach", {
       vim.diagnostic.config({ virtual_text = false }, ns)
     end
 
-    -- same keys as zed's vim mode, nowait because nvim has longer keys starting with gr
+    -- nowait because nvim has longer keys starting with gr
     local function map(key, desc, action)
       vim.keymap.set("n", key, action, { buffer = ev.buf, desc = desc, nowait = true })
     end

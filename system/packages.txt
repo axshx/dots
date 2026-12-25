@@ -182,6 +182,5 @@ xorg-xdpyinfo
 xorg-xinput
 xorg-xrandr
 xsettingsd
-zed
 zip
 zram-generator

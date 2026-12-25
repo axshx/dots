@@ -1,6 +1,6 @@
 # dots
 
-hyprland, rot (my quickshell config), kitty, nvim, fish, strata, zed
+hyprland, rot (my quickshell config), kitty, nvim, fish, strata
 
 ![screenshot](.github/screenshot.png)
 
@@ -37,7 +37,6 @@ systemctl --user enable $(cat ~/dots/system/services-user.txt)
 ## notes
 
 - assumes the user is `me`
-- zed settings are a stripped copy (no ssh hosts) and never applied, copy by hand
 - rot's own state (launcher counts, notification history) lives in `~/.local/state/rot/`, untracked
 - private fish stuff goes in `~/.config/fish/conf.d/local.fish`, which is ignored
 - deleting a config folder doesn't untrack it, `chezmoi forget` it

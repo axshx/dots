@@ -2,8 +2,6 @@ README.md
 snapshot.sh
 system
 etc
-# repo copy has ssh hosts stripped, never write it back over the live file
-.config/zed
 # vencord's own program files, replaced on every update
 .config/Vencord/dist
 

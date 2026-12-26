@@ -124,9 +124,9 @@ entry image.right {
   margin-left: 8px;
 }
 
-entry selection {
-  background: #d8d0c0;
-  color: #3a3833;
+selection, selection:selected {
+  background-color: #9a5c46;
+  color: #ece4d4;
 }
 
 button {
@@ -470,6 +470,10 @@ textview {
   padding: 8px;
 }
 
+textview text {
+  background-color: #242320;
+}
+
 textview:focus {
   background: rgba(216, 208, 192, 0.1);
 }
@@ -478,7 +482,7 @@ textview:disabled {
   opacity: 0.3;
 }
 
-.view:hover, iconview:hover, .view:hover:focus, iconview:hover:focus, .view text:hover, iconview text:hover, textview text:hover, iconview text:hover:focus, textview text:hover:focus, flowbox flowboxchild:hover, row:hover, .view:selected, iconview:selected, .view:selected:focus, iconview:selected:focus, .view text:selected, iconview text:selected, textview text:selected, iconview text:selected:focus, textview text:selected:focus, .view text selection:focus, iconview text selection:focus, .view text selection, iconview text selection, textview text selection:focus, textview text selection, flowbox flowboxchild:selected, entry selection, entry selection:focus, row:selected {
+.view:hover, iconview:hover, .view:hover:focus, iconview:hover:focus, .view text:hover, iconview text:hover, textview text:hover, iconview text:hover:focus, textview text:hover:focus, flowbox flowboxchild:hover, row:hover, .view:selected, iconview:selected, .view:selected:focus, iconview:selected:focus, .view text:selected, iconview text:selected, textview text:selected, iconview text:selected:focus, textview text:selected:focus, flowbox flowboxchild:selected, row:selected {
   background-color: rgba(176, 168, 152, 0.5);
 }
 

@@ -1,3 +1,22 @@
+@define-color theme_bg_color #1c1b19;
+@define-color theme_fg_color #d8d0c0;
+@define-color theme_base_color #1c1b19;
+@define-color theme_text_color #d8d0c0;
+@define-color theme_selected_bg_color #3a3833;
+@define-color theme_selected_fg_color #d8d0c0;
+@define-color insensitive_bg_color #242320;
+@define-color insensitive_fg_color #706c61;
+@define-color insensitive_base_color #1c1b19;
+@define-color theme_unfocused_bg_color #1c1b19;
+@define-color theme_unfocused_fg_color #d8d0c0;
+@define-color theme_unfocused_base_color #1c1b19;
+@define-color theme_unfocused_text_color #d8d0c0;
+@define-color theme_unfocused_selected_bg_color #3a3833;
+@define-color theme_unfocused_selected_fg_color #d8d0c0;
+@define-color unfocused_borders #3a3833;
+@define-color warning_color #c8b468;
+@define-color error_color #b07878;
+@define-color success_color #8a9868;
 @define-color borders #3a3833;
 *:selected {
   color: #d8d0c0;
@@ -126,7 +145,7 @@ button:disabled {
 
 button:checked, button.suggested-action {
   background: #908a7e;
-  color: white;
+  color: #1c1b19;
 }
 
 button:checked:hover:not(:active), button.suggested-action:hover:not(:active) {
@@ -135,7 +154,7 @@ button:checked:hover:not(:active), button.suggested-action:hover:not(:active) {
 
 button.destructive-action {
   background: #b07878;
-  color: white;
+  color: #1c1b19;
 }
 
 button.destructive-action:hover:not(:active) {
@@ -502,7 +521,7 @@ list row:hover {
 }
 
 checkbutton check {
-  -gtk-icon-source: -gtk-recolor(url("../assets/symbolic/check.symbolic.png"));
+  -gtk-icon-source: -gtk-recolor(url("resource:///org/gtk/libgtk/theme/Adwaita/assets/check-symbolic.svg"));
   -gtk-icon-transform: scale(0);
   color: rgb(216, 208, 192);
   border: 2px solid rgba(216, 208, 192, 0.05);
@@ -524,6 +543,7 @@ checkbutton check:active, checkbutton check:checked {
 checkbutton check:checked {
   -gtk-icon-transform: scale(1);
   border-color: #908a7e;
+  color: #1c1b19;
 }
 
 checkbutton check:checked:active {
@@ -538,8 +558,24 @@ checkbutton:disabled {
   opacity: 0.3;
 }
 
+treeview check, treeview radio, menuitem check, menuitem radio {
+  border: 2px solid #706c61;
+  border-radius: 1px;
+  min-width: 12px;
+  min-height: 12px;
+}
+
+treeview radio, menuitem radio {
+  border-radius: 100%;
+}
+
+treeview.view check:selected, treeview.view radio:selected {
+  background: none;
+  border-color: #d8d0c0;
+}
+
 radiobutton radio {
-  -gtk-icon-source: -gtk-recolor(url("../assets/symbolic/radio.symbolic.png"));
+  -gtk-icon-source: -gtk-recolor(url("resource:///org/gtk/libgtk/theme/Adwaita/assets/bullet-symbolic.svg"));
   -gtk-icon-transform: scale(0);
   color: rgba(216, 208, 192, 0.8);
   border: 2px solid rgba(216, 208, 192, 0.05);
@@ -708,7 +744,7 @@ calendar.highlight {
 }
 
 calendar:selected {
-  color: white;
+  color: #1c1b19;
   background: #908a7e;
 }
 
@@ -754,14 +790,21 @@ infobar {
 
 infobar.info {
   background: #908a7e;
+  color: #1c1b19;
 }
 
 infobar.warning {
   background: #b07878;
+  color: #1c1b19;
 }
 
 infobar.error {
   background: #b07878;
+  color: #1c1b19;
+}
+
+infobar button {
+  color: #d8d0c0;
 }
 
 infobar.question {
@@ -796,8 +839,9 @@ filechooser treeview header box {
   padding: 5px;
 }
 
-filechooser treeview:selected {
+filechooser treeview.view:selected, filechooser treeview.view:selected:focus {
   background: #908a7e;
+  color: #1c1b19;
 }
 
 .pavucontrol-window {
